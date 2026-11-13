@@ -1,13 +1,14 @@
 ---
-author: "DjMonkey"
-title: "🤓 Open Source"
-date: "2019-06-21"
-description: ""
-ShowToc: false
-ShowBreadCrumbs: false
-layout: guides-bbb
+title: "Open Source"
+description: "The Blender add-on is open source and available on GitHub."
+navTitle: "Open Source"
+emoji: "🤓"
+group: "More"
+weight: 8
 ---
 
-The Blender Add-on is open source and available on GitHub. Feel free to contribute and make any pull requests, or contribute to any missing models after No Man's Sky has an update.
+The Blender add-on is open source and available on GitHub. Feel free to contribute and make any pull requests, or contribute any missing models after No Man's Sky has an update.
 
-> This is the link to the GitHub repository: https://github.com/djmonkeyuk/nms-base-builder
+{{< callout >}}
+The GitHub repository: [github.com/djmonkeyuk/nms-base-builder](https://github.com/djmonkeyuk/nms-base-builder)
+{{< /callout >}}

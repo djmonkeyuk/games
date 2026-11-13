@@ -1,0 +1,15 @@
+# Film credits, newest first. Posters live in assets/images/posters/films/.
+- { title: "Mr. Spam Gets a New Hat", role: Tool Developer, company: DNEG, year: "2022 · Short", poster: mr-spam-gets-a-new-hat.jpg }
+- { title: "Ron's Gone Wrong", role: Tool Developer, company: DNEG, year: "2021", poster: rons-gone-wrong.jpg }
+- { title: "Venom", role: Tool Developer, company: DNEG, year: "2018", poster: venom.jpg }
+- { title: "Pacific Rim: Uprising", role: Tool Developer, company: DNEG, year: "2018", poster: pacific-rim-uprising.jpg }
+- { title: "Blade Runner 2049", role: Tool Developer, company: DNEG, year: "2017", poster: blade-runner-2049.jpg }
+- { title: "Dunkirk", role: Tool Developer, company: DNEG, year: "2017", poster: dunkirk.jpg }
+- { title: "Monster Trucks", role: Creature & Rigging TD, company: MPC, year: "2016", poster: monster-trucks.jpg }
+- { title: "A Cure for Wellness", role: Creature & Rigging TD, company: DNEG, year: "2016", poster: a-cure-for-wellness.jpg }
+- { title: "Miss Peregrine's Home for Peculiar Children", role: Creature & Rigging TD, company: DNEG, year: "2016", poster: miss-peregrines-home-for-peculiar-children.jpg }
+- { title: "Captain America: Civil War", role: Creature & Rigging TD, company: DNEG, year: "2016", poster: captain-america-civil-war.jpg }
+- { title: "Batman v Superman: Dawn of Justice", role: Creature & Rigging TD, company: DNEG, year: "2016", poster: batman-v-superman.jpg }
+- { title: "Cinderella", role: Creature & Rigging TD, company: MPC, year: "2015", poster: cinderella.jpg }
+- { title: "Maleficent", role: Creature & Rigging TD, company: MPC, year: "2014", poster: maleficent.jpg }
+- { title: "X-Men: Days of Future Past", role: Creature & Rigging TD, company: MPC, year: "2014", poster: x-men-days-of-future-past.jpg }

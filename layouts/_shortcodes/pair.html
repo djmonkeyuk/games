@@ -1,0 +1,2 @@
+{{- /* Two screenshots side by side: {{< pair "/images/a.png" "Alt A" "/images/b.png" "Alt B" >}} */ -}}
+<div class="zoom-pair">{{ partial "zoom.html" (dict "src" (.Get 0) "alt" (.Get 1)) }}{{ partial "zoom.html" (dict "src" (.Get 2) "alt" (.Get 3)) }}</div>

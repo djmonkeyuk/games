@@ -1,37 +1,19 @@
 ---
-author: "DjMonkey"
-title: "No Man's Sky - Base Building for Blender 🏗️"
-date: "2019-06-21"
-description: ""
-ShowToc: false
-ShowBreadCrumbs: false
+title: "No Man's Sky Base Builder for Blender"
+description: "An add-on for Blender 4.2+ that lets you create and edit No Man's Sky bases in the 3D application."
+kind: project
+project: blender
+accent: blender
+emoji: "🏗️"
+bubble: "Still in use!"
+backdrop: images/nms-bbb/guides/guides1.png
+lede: "An add-on for Blender 4.2+, created in 2019, that lets you create and edit No Man's Sky bases in the 3D application. It lets players push their creativity to the limits, and a community of base builders still uses it today."
+extras:
+  - { emoji: "📖", label: "Guides", url: "/no-mans-sky-base-builder-blender/guides/" }
 ---
 
-Created in 2019, the No Man's Sky Base Building Blender Addon is a add-on extension for Blender 4.2+, introducing a way to create and edit No Man's Sky bases within the 3D application. It allowed players to push their creativity to the limits and is still being used by a community of base builders today.
+## See it in action
 
-{{< buttons_bbb >}}
-
----
-
-{{< youtube eB-lbhFU-Js >}}
-
-<!--more-->
-
-
-{{< css.inline >}}
-
-<style>
-.emojify {
-	font-family: Apple Color Emoji, Segoe UI Emoji, NotoColorEmoji, Segoe UI Symbol, Android Emoji, EmojiSymbols;
-	font-size: 2rem;
-	vertical-align: middle;
-}
-@media screen and (max-width:650px) {
-  .nowrap {
-    display: block;
-    margin: 25px 0;
-  }
-}
-</style>
-
-{{< /css.inline >}}
+{{< videos single="true" >}}
+{{< video id="eB-lbhFU-Js" >}}
+{{< /videos >}}

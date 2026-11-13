@@ -1,0 +1,9 @@
+# Icon names match symbols in static/icons.svg. "footer: true" also shows the link in the footer.
+- { name: Patreon, icon: patreon, url: "https://www.patreon.com/cw/DjMonkeyUK", footer: true }
+- { name: Steam, icon: steam, url: "https://store.steampowered.com/developer/djmonkey", footer: true }
+- { name: Discord, icon: discord, url: "https://discord.gg/kpGVRKPn5W", footer: true }
+- { name: Threads, icon: threads, url: "https://threads.com/djmonkeyuk" }
+- { name: Instagram, icon: instagram, url: "https://instagram.com/djmonkeyuk" }
+- { name: X, icon: x, url: "https://x.com/djmonkeyuk" }
+- { name: YouTube, icon: youtube, url: "https://youtube.com/@djmonkeydev", footer: true }
+- { name: GitHub, icon: github, url: "https://github.com/djmonkeyuk", footer: true }

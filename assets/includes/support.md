@@ -1,13 +1,14 @@
-## ☕ Support Me
+## Support me ☕
 
-Over the years I've occasionally had people reach out to see if there is any way they can further support my work, particularly with the base building tools for No Man's Sky which I distribute for free.
+I distribute these tools for free. The best way to support my work is by wishlisting or buying my games, and better yet, leaving a review if you've played them! ⭐
 
-The best way you can do this is by supporting my game development career by either Wishlisting or purchasing any of my games, and better yet - leaving a review for them if you've played them! ⭐
+{{< buttons >}}
+Tales from The Dancing Moon | /tales-from-the-dancing-moon/ | primary
+Neon Pulse | /neon-pulse/ | ghost
+{{< /buttons >}}
 
-Below is a list of games you can show your support for!
+You can also back my work directly on Patreon.
 
-{{< steam_neon >}}
-
-{{< steam >}}
-
-{{< epic >}}
+{{< buttons >}}
+Support me on Patreon | https://www.patreon.com/cw/DjMonkeyUK | patreon
+{{< /buttons >}}

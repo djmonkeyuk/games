@@ -1,0 +1,90 @@
+{{ define "main" }}
+{{- $d := hugo.Data.home }}
+<section class="hero" id="top">
+  <div class="hero-posters" data-columns="6" aria-hidden="true"></div>
+  <div class="hero-copy">
+    <div class="hero-avatar">
+      {{ partial "img.html" (dict "src" "images/profile2.png" "width" 200 "alt" "DjMonkey wearing aviator sunglasses" "eager" true) }}
+      <a class="hero-bubble hero-bubble-discord" href="https://discord.gg/kpGVRKPn5W">{{ partial "icon.html" (dict "name" "discord" "small" true) }}Join my Discord!</a>
+      <a class="hero-bubble hero-bubble-hire" href="#contact">Want to hire me?</a>
+    </div>
+    <h1>Hi, I'm DjMonkey <span class="wave" aria-hidden="true">👋</span></h1>
+    <p class="lede">{{ $d.lede | markdownify }}</p>
+    <ul class="social-icons" aria-label="Find me online">
+      {{- range hugo.Data.social }}
+      <li><a href="{{ .url }}" aria-label="{{ .name }}">{{ partial "icon.html" (dict "name" .icon) }}</a></li>
+      {{- end }}
+    </ul>
+  </div>
+</section>
+
+{{ partial "showcase.html" . }}
+
+<section class="section" id="community">
+  <header class="section-head"><h2>Come say hi</h2></header>
+  <div class="community-grid">
+    <a class="bubble-card bubble-card-discord" href="https://discord.gg/kpGVRKPn5W">
+      {{ partial "icon.html" (dict "name" "discord") }}
+      <h3>Discord</h3>
+      <p>Chat about my games and get help with the No Man's Sky tools.</p>
+      <span>Join the Discord</span>
+    </a>
+    <a class="bubble-card" href="https://www.patreon.com/cw/DjMonkeyUK">
+      {{ partial "icon.html" (dict "name" "patreon") }}
+      <h3>Patreon</h3>
+      <p>Support development of my games and modding tools.</p>
+      <span>Become a patron</span>
+    </a>
+  </div>
+</section>
+
+<section class="studio-zone" id="studios">
+  <section class="section" id="credits">
+    <p class="zone-label">For studios</p>
+    <header class="section-head"><h2>Films I've worked on</h2></header>
+    <ul class="credit-grid">
+      {{- range hugo.Data.films }}
+      <li class="credit"><div class="poster-card">{{ partial "img.html" (dict "src" (printf "images/posters/films/%s" .poster) "width" 200 "class" "poster" "alt" "") }}<h3>{{ .title }}</h3></div><p>{{ .role }}, {{ .company }} · {{ .year }}</p></li>
+      {{- end }}
+    </ul>
+  </section>
+
+  <section class="section" id="about">
+    <header class="section-head"><h2>A bit about me</h2></header>
+    <div class="about-copy">{{ range $d.about }}<p>{{ . | markdownify }}</p>{{ end }}</div>
+  </section>
+
+  <section class="contact" id="contact">
+    <header class="section-head"><h2>Hire me</h2></header>
+    <p class="hire-intro">{{ $d.hire.intro }}</p>
+    <div class="actions">
+      <a class="button" href="mailto:{{ $d.email }}?subject=Project%20enquiry">Email {{ $d.email }}</a>
+    </div>
+
+    <ul class="hire-skills">
+      {{- range $d.hire.skills }}
+      <li><span class="hire-icon" aria-hidden="true">{{ .icon }}</span><h3>{{ .title }}</h3><p>{{ .text | markdownify }}</p></li>
+      {{- end }}
+    </ul>
+
+    {{- with $d.talks }}
+    <aside class="talks-panel" aria-labelledby="talks-title">
+      <div class="talks-head">
+        <h3 id="talks-title">{{ $d.talksTitle | default "Past talks" }}</h3>
+      </div>
+      <ul class="past-talks">{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul>
+    </aside>
+    {{- end }}
+
+    <div class="worked-with" aria-labelledby="worked-with-title">
+      <h3 id="worked-with-title">Who I've worked with</h3>
+      <ul class="logos">
+        {{- range $d.logos }}
+        <li>{{ partial "img.html" (dict "src" (printf "images/logos/%s" .file) "width" 160 "class" .class "alt" .name) }}</li>
+        {{- end }}
+      </ul>
+    </div>
+    <p class="contact-note">Questions about a game or tool? <a href="https://discord.gg/kpGVRKPn5W">Ask on Discord</a>.</p>
+  </section>
+</section>
+{{ end }}

@@ -1,0 +1,68 @@
+/* Styles for content written in Markdown. Markdown can't add classes, so lists, steps and
+   headings are styled by where they sit instead. Load order: after 4-guide.css. */
+
+/* Project pages: the Markdown body sits in one centred column, with headings styled like section heads. */
+.project-content { max-width: calc(960px + 2 * var(--gutter)); margin-inline: auto; padding: 0 var(--gutter); }
+.project-content > h2 {
+  margin: clamp(64px, 9vw, 120px) 0 clamp(32px, 4vw, 52px);
+  font-size: clamp(1.75rem, 3.4vw, 2.7rem);
+  font-weight: 750;
+  line-height: 1.08;
+  text-align: center;
+}
+.project-content > h2:first-child { margin-top: 0; }
+.project-content > h2::after { content: ""; display: block; width: 64px; height: 6px; margin: 16px auto 0; border-radius: 999px; background: var(--project); transform: rotate(-2deg); }
+.project-content > p { max-width: 62ch; margin: 0 auto 16px; color: var(--soft); font-size: 1.05rem; }
+.project-content > p > .zoom, .project-content > .zoom { max-width: 860px; margin: 32px auto; border: 0; background: none; }
+.project-content > ul { max-width: 860px; margin-inline: auto; }
+.project-content .gallery { margin-top: 8px; }
+
+/* Lists in guides and on project pages are feature cards; numbered lists in guides are steps. */
+.project-content > ul, .guide-body > ul, .tab-panel > ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 18px 0; }
+/* After the shared rule above, so its side margins don't undo the centring. */
+.project-content > ul { margin: 18px auto; }
+.project-content > ul > li, .guide-body > ul > li, .tab-panel > ul > li { position: relative; padding: 14px 18px 14px 40px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; color: var(--soft); font-size: .96rem; }
+.project-content > ul > li::before, .guide-body > ul > li::before, .tab-panel > ul > li::before { content: ""; position: absolute; left: 18px; top: 22px; width: 10px; height: 10px; border-radius: 50%; background: var(--project); }
+.guide-body > ol, .tab-panel > ol { list-style: none; padding: 0; margin: 18px 0; counter-reset: step; }
+.guide-body > ol > li, .tab-panel > ol > li { position: relative; padding: 0 0 22px 48px; counter-increment: step; color: var(--soft); }
+.guide-body > ol > li::before, .tab-panel > ol > li::before { content: counter(step); position: absolute; left: 0; top: -2px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--project); color: var(--ink); font-weight: 750; }
+.guide-body > ol > li:not(:last-child)::after, .tab-panel > ol > li:not(:last-child)::after { content: ""; position: absolute; left: 15px; top: 34px; bottom: 2px; width: 2px; background: var(--line); }
+.guide-body > ol > li > p, .tab-panel > ol > li > p { margin: 0 0 8px; }
+.guide-body a, .post-body a, .tab-panel a { color: var(--text); text-underline-offset: 3px; }
+.guide-body p, .post-body p { color: var(--soft); }
+.guide-body p + p, .post-body p + p { margin-top: 12px; }
+.guide-body h2, .post-body h2 { margin: 36px 0 12px; font-size: clamp(1.4rem, 2.6vw, 1.8rem); font-stretch: 100%; line-height: 1.12; }
+.guide-body h3, .post-body h3 { margin: 22px 0 6px; font-size: 1.15rem; font-stretch: 100%; }
+.guide-body code, .post-body code { padding: .1em .4em; border-radius: 6px; background: var(--surface); border: 1px solid var(--line); color: var(--text); font-family: var(--mono); font-size: .88em; overflow-wrap: anywhere; }
+.guide-body hr, .post-body hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+.guide-body pre, .post-body pre { margin: 18px 0; padding: 16px 18px; overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; color: var(--soft); font: 400 .9rem/1.7 var(--mono); }
+.guide-body pre code { padding: 0; border: 0; background: none; font-size: inherit; }
+.guide-body .callout p, .guide-body .callout { margin: 18px 0; }
+.guide-body .callout p { margin: 0; }
+.guide-body .callout p + p { margin-top: 10px; }
+.quest-board section:empty { display: none; }
+.quest-board ul { list-style: none; padding: 0; }
+.quest-board h3 { margin: 0 0 8px !important; }
+.quest-board p { margin: 0; }
+.guide-intro .zoom { margin: 0; }
+.guide-intro h2 { margin-top: 0 !important; }
+.guide-intro > div > p { margin: 0; }
+
+/* News posts: lists are changelogs. */
+.post-body > ul { list-style: none; padding: 0; margin: 10px 0 18px; display: grid; gap: 2px; }
+.post-body > ul > li { position: relative; padding: 7px 0 7px 22px; border-top: 1px solid var(--line); color: var(--soft); line-height: 1.45; }
+.post-body > ul > li:first-child { border-top: 0; }
+.post-body > ul > li::before { content: ""; position: absolute; left: 4px; top: 15px; width: 7px; height: 7px; border-radius: 50%; background: var(--project); }
+.post-body > ul ul { list-style: none; padding: 6px 0 0 4px; }
+.post-body > ul ul li { position: relative; padding: 2px 0 2px 18px; font-size: .95rem; }
+.post-body > ul ul li::before { content: ""; position: absolute; left: 4px; top: 11px; width: 5px; height: 5px; border-radius: 50%; background: var(--project); opacity: .7; }
+.post-body > p > .zoom { margin: 16px 0; }
+
+/* Plain pages such as the privacy policy keep ordinary bullet lists. */
+.policy .guide-body > ul { display: block; padding-left: 20px; list-style: disc; }
+.policy .guide-body > ul > li { padding: 0; margin: 4px 0; background: none; border: 0; font-size: 1rem; }
+.policy .guide-body > ul > li::before { display: none; }
+
+@media (max-width: 860px) {
+  .project-content > ul, .guide-body > ul, .tab-panel > ul { grid-template-columns: minmax(0, 1fr); }
+}

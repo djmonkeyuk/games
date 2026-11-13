@@ -1,23 +1,24 @@
 ---
-author: "DjMonkey"
-title: "⏬ Importing from No Man's Sky"
-date: "2019-06-21"
-description: ""
-ShowToc: false
-ShowBreadCrumbs: false
-layout: guides-bbb
+title: "Importing from NMS"
+description: "How to bring your No Man's Sky bases and corvettes into Blender using a save editor."
+navTitle: "Importing from NMS"
+emoji: "⏬"
+group: "Moving your builds"
+weight: 3
 ---
+
+This tool interacts with No Man's Sky through your save file, by editing the parts that contain your data for bases and corvettes. There are many tools that can do this, so pick the one you use.
+
+## 1. Get your base data
 
 {{< include "includes/saveeditor.md" >}}
 
-Once you've correctly identified your base using any of these tools. You need to select the entire chunk of text that is displayed for that base. You can do this by using the Ctrl+A system hotkey.
+## 2. Bring it into Blender
 
-Copy this text into your clipboard (Ctrl+C).
+1. Once you've identified your base in any of these tools, select the entire chunk of text displayed for it with <kbd>Ctrl</kbd> + <kbd>A</kbd>, and copy it with <kbd>Ctrl</kbd> + <kbd>C</kbd>.
 
-Now it's time to bring it into Blender. In the side bar for the add-on - select "Import NMS". This will directly load in the base from your clipboard into the Blender scene.
+1. In the side bar for the add-on, select "Import NMS". This will directly load the base from your clipboard into the Blender scene.
 
-![alt text](/images/nms-bbb/guides/guides2.png)
+   ![The Import NMS button in the add-on side bar](/images/nms-bbb/guides/guides2.png)
 
-That's it! Your base or corvette should now display in Blender.
-
-To make edits and bring this back into the game - check out the [Exporting to NMS](/no-mans-sky-base-builder-blender/guides/exporting-to-nms/) page for more details.
+That's it! Your base or corvette should now display in Blender. To make edits and bring it back into the game, check out [Exporting to NMS](/no-mans-sky-base-builder-blender/guides/exporting-to-nms/).

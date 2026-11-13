@@ -1,0 +1,4 @@
+{{- /* {{< youtube ID "Title" >}} or {{< youtube id="ID" title="Title" >}}. Loads YouTube only when someone presses play. */ -}}
+{{- $id := .Get "id" | default (.Get 0) }}
+{{- $title := .Get "title" | default (.Get 1) | default "the video" -}}
+{{ partial "video.html" (dict "id" $id "alt" (printf "Play %s" $title)) }}

@@ -1,28 +1,22 @@
 ---
-author: "DjMonkey"
-title: "Guides 🚀"
-date: "2019-06-21"
-description: ""
-ShowToc: false
-ShowBreadCrumbs: false
-layout: guides-bba
+title: "Base Building App guides"
+short: "Base Building App"
+description: "Guides for building No Man's Sky bases and corvettes with the Base Building App."
+kind: guides
+project: app
+accent: app
+emoji: "🚀"
+backdrop: images/nms-bba/index/irongiant.png
+navTitle: "Introduction"
+navEmoji: "👋"
+homeGroup: "Start here"
+lede: "Everything you need to build No Man's Sky bases and corvettes in the app. It's designed as an entry-level tool built entirely with No Man's Sky in mind, with simple 3D tools for more precision and control."
 ---
 
-## 👋 Introduction
+{{< callout >}}
+If you haven't already, you can download the app from the [No Man's Sky Nexus Modding page](https://www.nexusmods.com/nomanssky/mods/2598).
+{{< /callout >}}
 
-Hello and welcome to the wonderful world of building bases and corvettes in No Man's Sky using a dedicated Base Building application!
-
-> If you haven't already, you can download the app from the [No Man's Sky Nexus Modding page](https://www.nexusmods.com/nomanssky/mods/2598).
-
-This app is designed to be an entry level tool built entirely with No Man's Sky in mind. It's focus on NMS means the learning curve is relatively shallow and has simple 3D tools that allow you to create and edit your bases with more precision and intuitive control.
-
-**<< Please use the buttons on the left to navigate the help guide.**
-
-In the mean time - thank you so much for downloading the app, I hope you enjoy it!
-
-![alt text](/images/nms-bba/guides/1.png)
-
----
-
-
+{{< intro image="/images/nms-bba/guides/1.png" alt="The Base Building App with a giant robot build" id="support" >}}
 {{< include "includes/support.md" >}}
+{{< /intro >}}

@@ -1,0 +1,8 @@
+{{ define "main" }}
+{{- if eq .Params.kind "project" }}{{ partial "project-page.html" . }}
+{{- else if eq .Params.kind "guides" }}{{ partial "guide-home.html" . }}
+{{- else if eq .Params.kind "news" }}{{ partial "news-list.html" . }}
+{{- else }}
+<div class="post-layout"><article class="guide-article"><h1>{{ .Title }}</h1><div class="guide-body">{{ .Content }}</div></article></div>
+{{- end }}
+{{ end }}

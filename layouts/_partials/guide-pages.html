@@ -1,0 +1,21 @@
+{{- /*
+  The guide list for a guides section, as groups in sidebar order.
+  Each guide's front matter sets: weight (order), group (heading on the guide home), emoji and navTitle.
+  The guides home itself comes first, using the section's navTitle and navEmoji.
+*/ -}}
+{{- $section := . }}
+{{- $groups := slice (dict "title" "" "pages" (slice $section)) }}
+{{- $order := slice }}
+{{- range $section.RegularPages.ByWeight }}{{ if not (in $order .Params.group) }}{{ $order = $order | append .Params.group }}{{ end }}{{ end }}
+{{- range $order }}
+  {{- $g := . }}
+  {{- $pages := where $section.RegularPages.ByWeight "Params.group" $g }}
+  {{- if eq $g ($section.Params.homeGroup | default "") }}
+    {{- /* The guides home sits at the top of this group instead of on its own. */ -}}
+    {{- $first := slice $section }}{{ range $pages }}{{ $first = $first | append . }}{{ end }}
+    {{- $groups = slice (dict "title" $g "pages" $first) }}
+  {{- else }}
+    {{- $groups = $groups | append (dict "title" $g "pages" $pages) }}
+  {{- end }}
+{{- end }}
+{{- return $groups }}

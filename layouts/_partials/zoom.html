@@ -1,0 +1,7 @@
+{{- /* A screenshot that opens full size in the viewer. Params: src (path in assets/), alt. */ -}}
+{{- $src := strings.TrimPrefix "/" .src }}
+{{- with resources.Get $src -}}
+<a class="zoom" href="{{ .RelPermalink }}">{{ partial "img.html" (dict "src" $src "width" 760 "alt" $.alt) }}</a>
+{{- else -}}
+{{- errorf "zoom.html: image not found in assets: %s" $src -}}
+{{- end -}}

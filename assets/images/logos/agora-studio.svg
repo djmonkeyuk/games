@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 214 37" role="img" aria-label="Agora Studio">
+  <path fill="#000" d="M19.884 28.150c2.573 0 10.294 8.779 12.265 8.779h6.479c1.565 0 1.037-.929 1.037-.929S22.162 3.247 20.567.54c-.416-.705-.902-.735-1.34 0C17.590 3.284.085 36 .085 36s-.529.929 1.037.929h6.480c1.970 0 9.690-8.778 12.264-8.778"/>
+  <!-- textLength keeps the words inside the box whichever system font draws them. -->
+  <text x="50" y="30" textLength="162" lengthAdjust="spacingAndGlyphs" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="28" fill="#000"><tspan font-weight="700">agora</tspan> studio</text>
+</svg>

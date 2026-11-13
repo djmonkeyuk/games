@@ -1,0 +1,10 @@
+{{- /* Buttons in a row. Inside, one per line: label | url | style (primary, ghost, patreon, steam, epic, eshop, discord). */ -}}
+{{- $icons := dict "patreon" "patreon" "steam" "steam" "epic" "epic" "eshop" "switch" "discord" "discord" }}
+<div class="support-actions">
+{{- range split (strings.TrimSpace .Inner) "\n" }}
+  {{- $p := split . "|" }}
+  {{- $label := strings.TrimSpace (index $p 0) }}{{ $url := strings.TrimSpace (index $p 1) }}{{ $style := strings.TrimSpace (index $p 2 | default "primary") }}
+  {{- $store := in (slice "steam" "epic" "eshop") $style }}
+  <a class="button{{ if $store }} button-store{{ end }} button-{{ $style }}" href="{{ $url }}">{{ with index $icons $style }}{{ partial "icon.html" (dict "name" . "small" true) }}{{ end }}{{ $label }}</a>
+{{- end }}
+</div>

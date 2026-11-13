@@ -1,0 +1,7 @@
+{{- /* Markdown images: ![Alt text](/images/path.png). Images in assets/ are resized and open full size on click. */ -}}
+{{- $src := strings.TrimPrefix "/" .Destination }}
+{{- if resources.Get $src -}}
+{{ partial "zoom.html" (dict "src" $src "alt" .PlainText) }}
+{{- else -}}
+<img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}" loading="lazy">
+{{- end -}}

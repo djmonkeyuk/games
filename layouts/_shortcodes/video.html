@@ -1,0 +1,9 @@
+{{- /* One video with a caption, for use inside {{< videos >}}. Params: id, title, by, caption, note. */ -}}
+{{- $title := .Get "title" }}
+<figure style="margin:0">
+  {{ partial "video.html" (dict "id" (.Get "id") "alt" (printf "Play %s" ($title | default (.Get "caption") | default "the video"))) }}
+  {{- with $title }}<span class="video-title">{{ . }}</span>{{ end }}
+  {{- with .Get "by" }}<figcaption class="video-caption">From {{ . }}</figcaption>{{ end }}
+  {{- with .Get "caption" }}<figcaption class="video-caption">{{ . }}</figcaption>{{ end }}
+  {{- with .Get "note" }}<p class="video-note">{{ . | markdownify }}</p>{{ end }}
+</figure>

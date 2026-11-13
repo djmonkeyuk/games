@@ -1,0 +1,2 @@
+{{- $tabs := .Parent.Store.Get "tabs" | default slice -}}
+{{- .Parent.Store.Set "tabs" ($tabs | append (dict "name" (.Get "name") "content" (.Inner | .Page.RenderString))) -}}

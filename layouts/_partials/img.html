@@ -1,0 +1,17 @@
+{{- /*
+  An image from assets/, resized to a sensible width and given its real dimensions so the page doesn't jump.
+  Params: src (path inside assets/, e.g. "images/x.png"), width (display width in px), alt, class, eager, fill ("600x338").
+*/ -}}
+{{- $src := strings.TrimPrefix "/" .src }}
+{{- with resources.Get $src }}
+  {{- $img := . }}
+  {{- if and (ne .MediaType.SubType "gif") (ne .MediaType.SubType "svg") }}
+    {{- if $.fill }}{{ $img = .Fill (printf "%s webp q82" $.fill) }}
+    {{- else if and $.width (gt .Width (mul $.width 2)) }}{{ $img = .Resize (printf "%dx webp q82" (mul $.width 2)) }}
+    {{- else }}{{ $img = .Process "webp q82" }}{{ end }}
+  {{- end }}
+  {{- $w := 0 }}{{ $h := 0 }}{{ if ne .MediaType.SubType "svg" }}{{ $w = $img.Width }}{{ $h = $img.Height }}{{ end -}}
+<img{{ with $.class }} class="{{ . }}"{{ end }} src="{{ $img.RelPermalink }}"{{ if $w }} width="{{ $w }}" height="{{ $h }}"{{ end }}{{ if not $.eager }} loading="lazy"{{ end }} alt="{{ $.alt }}">
+{{- else }}
+  {{- errorf "img.html: image not found in assets: %s" $src }}
+{{- end -}}

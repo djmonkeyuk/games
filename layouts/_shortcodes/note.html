@@ -1,0 +1,5 @@
+{{- /* A note from me as a speech bubble: {{< note "A personal note from the developer" >}}…{{< /note >}} */ -}}
+<div class="dev-note">{{ partial "img.html" (dict "src" "images/profile2.png" "width" 56 "alt" "") }}<div>
+  {{- with .Get 0 }}<h2>{{ . }}</h2>{{ end }}
+  {{ .Inner | .Page.RenderString }}
+</div></div>

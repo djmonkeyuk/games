@@ -1,0 +1,32 @@
+{{- $home := .Parent }}
+{{- $groups := partial "guide-pages.html" $home }}
+{{- $flat := slice }}{{ range $groups }}{{ range .pages }}{{ $flat = $flat | append . }}{{ end }}{{ end }}
+{{- $short := $home.Params.short | default $home.Title }}
+<div class="guide-layout">
+  <details class="guide-nav" open>
+    <summary>All {{ $short }} guides</summary>
+    <a class="guide-nav-title" href="{{ $home.RelPermalink }}">← {{ $short }} guides</a>
+    <nav aria-label="{{ $short }} guides">
+      {{- range $groups }}
+      <ul>
+        {{- range .pages }}
+        {{- $label := cond (eq .Kind "section") ($home.Params.navTitle | default "Welcome") (.Params.navTitle | default .Title) }}
+        {{- $emoji := cond (eq .Kind "section") ($home.Params.navEmoji | default "👋") .Params.emoji }}
+        <li><a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $.RelPermalink }} aria-current="page"{{ end }}><span aria-hidden="true">{{ $emoji }}</span>{{ $label }}</a></li>
+        {{- end }}
+      </ul>
+      {{- end }}
+    </nav>
+  </details>
+  <article class="guide-article">
+    <h1>{{ .Title }}{{ with .Params.emoji }} <span aria-hidden="true">{{ . }}</span>{{ end }}</h1>
+    {{- with $home.Params.spoilerNote }}<div class="callout">{{ . | markdownify }}</div>{{ end }}
+    <div class="guide-body">{{ .Content }}</div>
+    {{- $i := 0 }}{{ range $n, $pg := $flat }}{{ if eq $pg.RelPermalink $.RelPermalink }}{{ $i = $n }}{{ end }}{{ end }}
+    <nav class="guide-pager" aria-label="Next and previous guides">
+      {{- if gt $i 0 }}{{ with index $flat (sub $i 1) }}<a class="prev" href="{{ .RelPermalink }}"><small>← Previous</small>{{ cond (eq .Kind "section") ($home.Params.navTitle | default "Welcome") (.Params.navTitle | default .Title) }}</a>{{ end }}{{ end }}
+      {{- if lt $i (sub (len $flat) 1) }}{{ with index $flat (add $i 1) }}<a class="next" href="{{ .RelPermalink }}"><small>Next →</small>{{ .Params.navTitle | default .Title }}</a>{{ end }}{{ end }}
+    </nav>
+    {{ partial "hint.html" "Still stuck? Ask the community on Discord!" }}
+  </article>
+</div>

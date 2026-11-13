@@ -1,0 +1,14 @@
+{{- $home := cond .IsHome "" "/" }}
+<header class="site-header">
+  <a class="brand" href="{{ cond .IsHome "#top" "/" }}" aria-label="DjMonkey, home">
+    {{ partial "img.html" (dict "src" "images/profile2.png" "width" 64 "class" "brand-mark" "alt" "" "eager" true) }}
+    <span>DjMonkey</span>
+  </a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="{{ $home }}#work">Games and tools</a>
+    <a href="/news/">News</a>
+    <a href="{{ $home }}#community">Community</a>
+    <a href="{{ $home }}#studios">For studios</a>
+  </nav>
+  <a class="button button-small" href="{{ $home }}#contact">Hire me</a>
+</header>

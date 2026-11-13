@@ -1,12 +1,14 @@
 ---
-author: "DjMonkey"
-title: "Tales from The Dancing Moon Privacy Policy"
-description: ""
-ShowToc: false
-layout: wide
+title: "Privacy Policy"
+seoTitle: "Privacy Policy | Tales from The Dancing Moon"
+description: "Privacy policy for Tales from The Dancing Moon."
+accent: tales
+class: policy
+hideTitle: true
+back: { label: "Tales from The Dancing Moon", url: "/tales-from-the-dancing-moon/" }
 ---
 
----
+<!-- The wording below is the published policy. Change it only on purpose, and update "Last updated". -->
 
 # 🛡️ Privacy Policy  
 **Last updated:** October 5, 2025  
@@ -107,23 +109,4 @@ The most recent version will always be available on our official website or stor
 
 **DjMonkey**  
 📧 **talesfromthedancingmoon@gmail.com**  
-📍 Based in the United Kingdom  
-
-
-{{< css.inline >}}
-
-<style>
-.emojify {
-	font-family: Apple Color Emoji, Segoe UI Emoji, NotoColorEmoji, Segoe UI Symbol, Android Emoji, EmojiSymbols;
-	font-size: 2rem;
-	vertical-align: middle;
-}
-@media screen and (max-width:650px) {
-  .nowrap {
-    display: block;
-    margin: 25px 0;
-  }
-}
-</style>
-
-{{< /css.inline >}}
+📍 Based in the United Kingdom

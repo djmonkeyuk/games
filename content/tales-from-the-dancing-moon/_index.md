@@ -1,87 +1,56 @@
 ---
-author: "DjMonkey"
-title: "Tales from The Dancing Moon 💃🏻🌙"
-description: ""
-ShowToc: false
-cover:
-  image: "/images/profile.png"
+title: "Tales from The Dancing Moon"
+description: "Tales from The Dancing Moon is a mystery adventure game inspired by portal-fantasy novels and UK culture. Out now on Steam, Epic Games Store and Nintendo Switch."
+kind: project
+project: tales
+accent: tales
+emoji: "💃🏻🌙"
+bubble: "Out now!"
+backdrop: images/tftdm/1.png
+lede: "A mystery adventure set in a world inspired by portal-fantasy novels and UK culture. After a shadow-beast invasion on a seaside town, complete villager quests and find hidden diaries to understand your role in this character-driven story."
+extras:
+  - { emoji: "📖", label: "Guides", url: "/tales-from-the-dancing-moon/guides/" }
+  - { emoji: "📰", label: "Press kit", url: "/tales-from-the-dancing-moon/press-kit/" }
+  - { emoji: "🔒", label: "Privacy policy", url: "/tales-from-the-dancing-moon/privacy-policy/" }
 ---
 
-Tales from the Dancing Moon is a mystery adventure game set in a world inspired by portal-fantasy novels and UK culture. After the events of a shadow-beast invasion on a seaside town, complete villager quests and find hidden diaries to understand your role in this mysterious character-driven story.
+## Trailers
 
-{{< buttons_tftdm >}}
+{{< videos >}}
+{{< video id="1-0FElCBLhw" caption="Nintendo Switch announcement trailer" >}}
+{{< video id="SWwL7Lj52zo" caption="Version 1.0 trailer" >}}
+{{< /videos >}}
 
----
+## About this game
 
-{{< youtube 1-0FElCBLhw >}}
-
-{{< youtube SWwL7Lj52zo >}}
-
----
-
-{{< steam >}}
-
-{{< nintendo >}}
-
-{{< epic >}}
-
----
-
-# About This Game
-
-Tales from the Dancing Moon is a mystery adventure game inspired by portal-fantasy novels and UK culture, with a mix of casual life-sim and RPG gameplay.
+A mystery adventure inspired by portal-fantasy novels and UK culture, with a mix of casual life-sim and RPG gameplay.
 
 After the events of a shadow-beast invasion on the seaside town of Ïllisor, complete villager quests, live life with sandbox life-sim gameplay, and find collectable diaries to understand your role in this mysterious character-driven story.
 
-<!--more-->
+![Seasons of Ïllisor: the town in four seasons](/images/SeasonsIllisorWide.png)
 
-![alt text](/images/SeasonsIllisorWide.png "Seasons in Illisor")
+From The Dancing Moon Inn to the Stoknel Swamp regions, explore both hand-crafted and procedural zones with seasonal and weather effects, providing different moods as time progresses.
 
-From The Dancing Moon Inn to the Stoknel Swamp regions. Explore both hand-crafted and procedural zones with seasonal and weather effects, providing different moods to the game as time progresses.
+Discover your purpose as you unravel the mystery of the missing teenagers who arrived before you, and their entanglement between the tea-brewing Magisters and the deadly shadow-beasts.
 
-![alt text](/images/MysteryWide.png "Unravel The Mysteries")
+![Artwork for the game's mystery](/images/MysteryWide.png)
 
-Discover your purpose as you unravel the mystery of the missing teenagers who arrived before you and their entanglement between the tea-brewing Magisters and the deadly shadow-beasts.
+Learn more about Ïllisor and its villagers through side-quests, farming, crafting and fishing. You can help rebuild the town from the recent invasion and get them back on their feet!
 
-![alt text](/images/VillagersWide.png "Meet The Villagers")
-
-Learn more about Ïllisor and it’s villagers by partaking in various activities like side-quests, farming, crafting and fishing. You can help rebuild the town from the recent invasion and get them back on their feet!
+![Meet the villagers: Fergus, Astryn, Quinn, Nicolas, Lyka, Lucas, Graham, Galeia and more](/images/VillagersWide.png)
 
 Will you discover your purpose and find a way back home? Or will you simply enjoy your time staying at The Dancing Moon?
 
----
+## Key features
 
-## Key Features
-* A character driven story inspired by young-adult and portal-fantasy stories. Told via quests and reading diaries scattered across the world.
-* A hybrid of RPG and life-sim with open-ended sandbox features.
-* Questing, farming, crafting, building, fishing, cooking, combat – just to name a few things you can do!
-* Season and weather effects.
-* Free object placement and village building systems.
-* Both hand crafted and procedural areas.
-* Photo mode with many lens and filter options!
+- A character-driven story inspired by young-adult and portal-fantasy stories, told through quests and diaries scattered across the world.
+- A hybrid of RPG and life-sim with open-ended sandbox features.
+- Questing, farming, crafting, building, fishing, cooking and combat, to name a few.
+- Season and weather effects.
+- Free object placement and village building.
+- Both hand-crafted and procedural areas.
+- Photo mode with many lens and filter options!
 
-
----
 ## Screenshots
 
-{{< gallery globalMatch="/images/tftdm/*" sortOrder="desc" rowHeight="132" margins="5" thumbnailResizeOptions="600x600 q90 Lanczos" showExif=true previewType="blur" embedPreview=true loadJQuery=true >}}
-
----
-
-{{< css.inline >}}
-
-<style>
-.emojify {
-	font-family: Apple Color Emoji, Segoe UI Emoji, NotoColorEmoji, Segoe UI Symbol, Android Emoji, EmojiSymbols;
-	font-size: 2rem;
-	vertical-align: middle;
-}
-@media screen and (max-width:650px) {
-  .nowrap {
-    display: block;
-    margin: 25px 0;
-  }
-}
-</style>
-
-{{< /css.inline >}}
+{{< gallery match="images/tftdm/*" alt="Tales from The Dancing Moon screenshot" >}}

@@ -1,0 +1,20 @@
+{{- $p := partial "project.html" .Params.game }}
+<div class="post-layout">
+  <article class="guide-article">
+    <a class="back-link" href="/news/">← All news</a>
+    <p class="news-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>{{ with $p.name }}<span class="tag">{{ . }}</span>{{ end }}{{ range .Params.labels }}<span class="tag">{{ . }}</span>{{ end }}</p>
+    <h1>{{ .Title }}</h1>
+    {{- /* Keep the full-size cover at its /images/ address too; store pages and Discord posts may link to it. */ -}}
+    {{- with .Params.cover }}{{ with resources.Get . }}{{ .Publish }}{{ end }}{{ end }}
+    {{- with .Params.cover }}{{ if not $.Params.hideCover }}{{ partial "img.html" (dict "src" . "width" 760 "class" "post-hero-image" "alt" ($.Params.coverAlt | default "") "eager" true) }}{{ end }}{{ end }}
+    <div class="post-body">{{ .Content }}</div>
+    {{- with .Params.game }}{{ partial "store-cta.html" . }}{{ end }}
+    {{- $posts := .CurrentSection.RegularPages.ByDate }}
+    {{- $i := 0 }}{{ range $n, $pg := $posts }}{{ if eq $pg.RelPermalink $.RelPermalink }}{{ $i = $n }}{{ end }}{{ end }}
+    <nav class="guide-pager" aria-label="Older and newer posts">
+      {{- if gt $i 0 }}{{ with index $posts (sub $i 1) }}<a class="prev" href="{{ .RelPermalink }}"><small>← Older</small>{{ .Title }}</a>{{ end }}{{ end }}
+      {{- if lt $i (sub (len $posts) 1) }}{{ with index $posts (add $i 1) }}<a class="next" href="{{ .RelPermalink }}"><small>Newer →</small>{{ .Title }}</a>{{ end }}{{ end }}
+    </nav>
+    {{ partial "hint.html" "Questions? The community can help on Discord!" }}
+  </article>
+</div>

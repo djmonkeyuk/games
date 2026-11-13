@@ -1,0 +1,9 @@
+{{- /* Logo downloads. Inside, one per line: /images/path.png | Label */ -}}
+<div class="logo-downloads">
+{{- range split (strings.TrimSpace .Inner) "\n" }}
+  {{- $p := split . "|" }}{{ $src := strings.TrimPrefix "/" (strings.TrimSpace (index $p 0)) }}
+  {{- with resources.Get $src }}
+  <a href="{{ .RelPermalink }}">{{ partial "img.html" (dict "src" $src "width" 220 "alt" "") }}{{ strings.TrimSpace (index $p 1) }} (PNG)</a>
+  {{- end }}
+{{- end }}
+</div>

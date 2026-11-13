@@ -1,0 +1,12 @@
+{{- /* {{< tabs label="Save editor" >}}{{< tab name="One" >}}…{{< /tab >}}{{< /tabs >}}. Every panel shows if JavaScript is off. */ -}}
+{{- $ignore := .Inner -}}
+{{- $tabs := .Store.Get "tabs" -}}
+{{- $n := .Ordinal -}}
+<div class="tabs">
+  <div class="tab-list" role="tablist" aria-label="{{ .Get "label" | default "Options" }}">
+    {{- range $i, $t := $tabs }}<button type="button" role="tab" id="tab-{{ $n }}-{{ $i }}" aria-controls="panel-{{ $n }}-{{ $i }}" aria-selected="{{ eq $i 0 }}">{{ $t.name }}</button>{{ end }}
+  </div>
+  {{- range $i, $t := $tabs }}
+  <div class="tab-panel" role="tabpanel" id="panel-{{ $n }}-{{ $i }}" aria-labelledby="tab-{{ $n }}-{{ $i }}">{{ $t.content }}</div>
+  {{- end }}
+</div>

@@ -1,0 +1,9 @@
+{{- /* Store and download buttons for a project from data/projects.yaml. */ -}}
+{{- $icons := dict "steam" "steam" "epic" "epic" "eshop" "switch" }}
+{{- range . }}
+  {{- if in (slice "steam" "epic" "eshop") .store }}
+<a class="button button-store button-{{ .store }}" href="{{ .url }}">{{ partial "icon.html" (dict "name" (index $icons .store) "small" true) }}{{ .label }}</a>
+  {{- else }}
+<a class="button button-{{ .store }}" href="{{ .url }}">{{ .label }}</a>
+  {{- end }}
+{{- end }}

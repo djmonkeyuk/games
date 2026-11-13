@@ -1,0 +1,25 @@
+<section class="project-hero guide-hero">
+  {{- with .Params.backdrop }}<div class="project-backdrop" aria-hidden="true">{{ partial "img.html" (dict "src" . "width" 900 "alt" "" "eager" true) }}</div>{{ end }}
+  <div class="guide-hero-inner">
+    <a class="back-link" href="/">← Home</a>
+    <h1>{{ .Title }}{{ with .Params.emoji }} <span aria-hidden="true">{{ . }}</span>{{ end }}</h1>
+    <p class="lede">{{ .Params.lede }}</p>
+    {{ partial "hint.html" "Want updates first? Join the Discord!" }}
+  </div>
+</section>
+<div class="guide-home">
+  {{- range .Pages.GroupByDate "2006" }}
+  <section class="news-year">
+    <h2>{{ .Key }}</h2>
+    <ul class="news-list">
+      {{- range .Pages }}
+      {{- $p := partial "project.html" .Params.game }}
+      <li><a class="news-card card-{{ .Params.game }}" href="{{ .RelPermalink }}">
+        <span class="news-thumb">{{ with .Params.cover }}{{ partial "img.html" (dict "src" . "fill" "336x189" "alt" "") }}{{ else }}<span aria-hidden="true">{{ .Params.emoji | default "🛠️" }}</span>{{ end }}</span>
+        <span><span class="news-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>{{ with $p.name }}<span class="tag">{{ . }}</span>{{ end }}{{ range .Params.labels }}<span class="tag">{{ . }}</span>{{ end }}</span><h3>{{ .Title }}</h3></span>
+      </a></li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+</div>

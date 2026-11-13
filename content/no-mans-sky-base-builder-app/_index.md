@@ -1,57 +1,31 @@
 ---
-author: "DjMonkey"
-title: "No Man's Sky - Base Building App 🚀"
-date: "2023-06-21"
-description: ""
-ShowToc: false
-ShowBreadCrumbs: false
+title: "No Man's Sky Base Building App"
+description: "A standalone application for building No Man's Sky bases and corvettes outside of the game."
+kind: project
+project: app
+accent: app
+emoji: "🚀"
+bubble: "“holy moly” – Sean Murray"
+bubbleUrl: "https://x.com/NoMansSky/status/1595396315550285826"
+backdrop: images/nms-bba/index/irongiant.png
+lede: "A standalone application, created in 2022, that introduces a user-friendly way of building No Man's Sky bases and corvettes outside of the game."
+extras:
+  - { emoji: "📖", label: "Guides", url: "/no-mans-sky-base-builder-app/guides/" }
 ---
 
-Created in 2022, the No Man's Sky Base Building App is a standalone application, introducing a user friendly way of building bases and corvettes outside of the game. It allows the ability to import/export bases and corvettes to the game, create prefab collections of parts, free placement of parts and other convenient tools.
+## Trailer
 
-{{< buttons_bba >}}
+{{< videos single="true" >}}
+{{< video id="HkwnxhF1Elg" caption="Release trailer" >}}
+{{< /videos >}}
 
-> [***holy moly - Sean Murray***](https://x.com/NoMansSky/status/1595396315550285826)
+## Key features
 
----
+- Import and export bases and corvettes to the game.
+- Create prefab collections of parts.
+- Free placement of parts.
+- Other convenient tools for building.
 
-# Videos
+## Screenshots
 
-{{< youtube HkwnxhF1Elg >}}
-
-<!--more-->
-
-# Screenshots
-
-{{< gallery globalMatch="/images/nms-bba/index/*" sortOrder="desc" rowHeight="132" margins="5" thumbnailResizeOptions="600x600 q90 Lanczos" showExif=true previewType="blur" embedPreview=true loadJQuery=true >}}
-
-<!-- 
-![Corvette - with PartSync enabled assets in Base Builder App](/images/nms-bba/index/partsync_enabled.png)
-
-![Space Station](/images/nms-bba/index/spacestation.png)
-
-![The Anonaly](/images/nms-bba/index/the_anomaly.png)
-
-![Photo Mode](/images/nms-bba/index/photomode.png)
-
-![Tools](/images/nms-bba/index/tools.png)
-
-![The Iron Giant](/images/nms-bba/index/irongiant.png) -->
-
-{{< css.inline >}}
-
-<style>
-.emojify {
-	font-family: Apple Color Emoji, Segoe UI Emoji, NotoColorEmoji, Segoe UI Symbol, Android Emoji, EmojiSymbols;
-	font-size: 2rem;
-	vertical-align: middle;
-}
-@media screen and (max-width:650px) {
-  .nowrap {
-    display: block;
-    margin: 25px 0;
-  }
-}
-</style>
-
-{{< /css.inline >}}
+{{< gallery match="images/nms-bba/index/*" alt="Base Building App screenshot" >}}
