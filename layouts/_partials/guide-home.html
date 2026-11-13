@@ -1,0 +1,26 @@
+{{- $p := partial "project.html" .Params.project }}
+<section class="project-hero guide-hero">
+  {{- with .Params.backdrop }}<div class="project-backdrop" aria-hidden="true">{{ partial "img.html" (dict "src" . "width" 900 "alt" "" "eager" true) }}</div>{{ end }}
+  <div class="guide-hero-inner">
+    <a class="back-link" href="{{ $p.url }}">← {{ $p.name }}</a>
+    <h1>{{ .Title }}{{ with .Params.emoji }} <span aria-hidden="true">{{ . }}</span>{{ end }}</h1>
+    <p class="lede">{{ .Params.lede | markdownify }}</p>
+    {{ partial "hint.html" (.Params.bubble | default "Stuck? The community can help on Discord!") }}
+  </div>
+</section>
+<div class="guide-home">
+  {{- range partial "guide-pages.html" . }}
+    {{- $pages := where .pages "Kind" "page" }}
+    {{- with $pages }}
+  <section class="guide-group">
+    <h2>{{ (index $pages 0).Params.group }}</h2>
+    <ul class="guide-cards">
+      {{- range . }}
+      <li><a class="guide-card" href="{{ .RelPermalink }}"><span aria-hidden="true">{{ .Params.emoji }}</span>{{ .Params.navTitle | default .Title }}</a></li>
+      {{- end }}
+    </ul>
+  </section>
+    {{- end }}
+  {{- end }}
+  {{ .Content }}
+</div>

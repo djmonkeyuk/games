@@ -1,11 +1,10 @@
 ---
-author: "DjMonkey"
-title: "🏎️ Corvettes"
-date: "2019-06-21"
-description: ""
-ShowToc: false
-ShowBreadCrumbs: false
-layout: guides-bba
+title: "Corvettes"
+description: "A note about building corvettes with the Base Building App."
+navTitle: "Corvettes"
+emoji: "🏎️"
+group: "Moving your builds"
+weight: 4
 ---
 
 {{< include "includes/corvettes.md" >}}

@@ -1,0 +1,2 @@
+{{- /* {{< faq "Question?" >}}Answer{{< /faq >}}. Add "open" as a second value to start it open. */ -}}
+<div class="faq"><details{{ if eq (.Get 1) "open" }} open{{ end }}><summary>{{ .Get 0 }}</summary><div>{{ .Inner | .Page.RenderString }}</div></details></div>

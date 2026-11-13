@@ -1,0 +1,9 @@
+{{- /* {{< gallery match="images/neon-gallery/*" alt="Neon Pulse screenshot" >}}: thumbnails that open full size. */ -}}
+{{- $alt := .Get "alt" | default "Screenshot" }}
+<div class="gallery">
+  {{- range $i, $img := resources.Match (.Get "match") }}
+  {{- if ne $img.MediaType.SubType "gif" }}
+  <a href="{{ $img.RelPermalink }}">{{ with $img.Fill "600x338 webp q80" }}<img loading="lazy" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $alt }} {{ add $i 1 }}">{{ end }}</a>
+  {{- end }}
+  {{- end }}
+</div>

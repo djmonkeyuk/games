@@ -1,37 +1,15 @@
 ---
-author: "DjMonkey"
-title: "📺 Videos / Tutorials"
-date: "2019-06-21"
-description: ""
-ShowToc: false
-ShowBreadCrumbs: false
-layout: guides-bbb
+title: "Videos / Tutorials"
+description: "Videos and tutorials about the Blender add-on, from DjMonkey and the community."
+navTitle: "Videos / Tutorials"
+emoji: "📺"
+group: "More"
+weight: 6
 ---
 
-## Release Video
-#### From DjMonkeyUK
-
-{{< youtube TZKMGhNNFJQ >}}
-
----
-
-## TAZmd NMS Corvette Optimizer - No Man's Sky Save Editor
-#### From TAZmd
-
-One of the best processes of getting Base/Corvette data in and our of the game.
-
-{{< youtube 8ro1W1jQc4E >}}
-
----
-
-## Using Blender with No Man's Sky 
-#### From PeterLaan
-
-{{< youtube NvZlzLyj4f8 >}}
-
----
-
-## How to Import a Custom Corvette in No Man's Sky with Blender
-#### From EvolvedFinch
-
-{{< youtube zkAzLl1iLpk >}}
+{{< videos >}}
+{{< video id="TZKMGhNNFJQ" title="Release Video" by="DjMonkey" >}}
+{{< video id="8ro1W1jQc4E" title="TAZmd NMS Corvette Optimizer - No Man's Sky Save Editor" by="TAZmd" note="One of the best processes of getting base and corvette data in and out of the game." >}}
+{{< video id="NvZlzLyj4f8" title="Using Blender with No Man's Sky" by="PeterLaan" >}}
+{{< video id="zkAzLl1iLpk" title="How to Import a Custom Corvette in No Man's Sky with Blender" by="EvolvedFinch" >}}
+{{< /videos >}}

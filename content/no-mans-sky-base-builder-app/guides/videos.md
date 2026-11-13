@@ -1,36 +1,15 @@
 ---
-author: "DjMonkey"
-title: "📺 Videos / Tutorials"
-date: "2019-06-21"
-description: ""
-ShowToc: false
-ShowBreadCrumbs: false
-layout: guides-bba
+title: "Videos / Tutorials"
+description: "Videos and tutorials about the Base Building App, from DjMonkey and the community."
+navTitle: "Videos / Tutorials"
+emoji: "📺"
+group: "Watch"
+weight: 11
 ---
 
-## Release Trailer
-#### From DjMonkey
-{{< youtube HkwnxhF1Elg >}}
-
----
-
-## TAZmd NMS Corvette Optimizer - No Man's Sky Save Editor
-#### From TAZmd
-
-One of the best processes of getting Base/Corvette data in and our of the game.
-
-{{< youtube 8ro1W1jQc4E >}}
-  
----
-
-## How to make the BEST corvettes in NoMan's Sky!
-#### From AyunsWorkShop
-
-{{< youtube m3NaV4LC3tg >}}
-
----
-
-## How To Use The No Man's Sky Base Blender Stand Alone App Guide
-#### From BoidGaming
-
-{{< youtube OycWjaeY_IM >}}
+{{< videos >}}
+{{< video id="HkwnxhF1Elg" title="Release Trailer" by="DjMonkey" >}}
+{{< video id="8ro1W1jQc4E" title="TAZmd NMS Corvette Optimizer - No Man's Sky Save Editor" by="TAZmd" note="One of the best processes of getting base and corvette data in and out of the game." >}}
+{{< video id="m3NaV4LC3tg" title="How to make the BEST corvettes in No Man's Sky!" by="AyunsWorkShop" >}}
+{{< video id="OycWjaeY_IM" title="How To Use The No Man's Sky Base Blender Stand Alone App Guide" by="BoidGaming" >}}
+{{< /videos >}}

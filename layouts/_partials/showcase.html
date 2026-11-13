@@ -1,0 +1,52 @@
+{{- /*
+  "Things I've made": a full-width banner. Projects are listed on the left; the selected one's details
+  sit on the right, over a blurred background video (or still image). Data: data/projects.yaml.
+  Without JavaScript every project's details show one after another.
+*/ -}}
+{{- $projects := hugo.Data.projects }}
+{{- $first := index $projects 0 }}
+<section class="showcase project-{{ $first.key }}" id="work" aria-labelledby="work-title" data-showcase>
+  <div class="showcase-bg" aria-hidden="true">
+    {{- range $i, $p := $projects }}
+    <div class="showcase-backdrop{{ if eq $i 0 }} is-active{{ end }}" data-backdrop="{{ $p.key }}">
+      {{- with $p.backdrop }}{{ partial "img.html" (dict "src" . "width" 900 "alt" "" "eager" (eq $i 0)) }}{{ end -}}
+    </div>
+    {{- end }}
+    <div class="showcase-video" data-video-holder></div>
+    <div class="showcase-shade"></div>
+  </div>
+
+  <header class="section-head showcase-head"><h2 id="work-title">Things I've made</h2></header>
+  <div class="showcase-inner">
+    <div class="showcase-list" role="tablist" aria-label="Games and tools" aria-orientation="vertical">
+      {{- range $i, $p := $projects }}
+      <button type="button" class="showcase-tab project-{{ $p.key }}" role="tab" id="showcase-tab-{{ $p.key }}" aria-controls="showcase-{{ $p.key }}" aria-selected="{{ eq $i 0 }}" data-key="{{ $p.key }}">
+        {{ partial "img.html" (dict "src" $p.poster "width" 72 "class" "poster" "alt" "") }}
+        <span><strong>{{ $p.name }}</strong><small>{{ $p.type }}</small></span>
+      </button>
+      {{- end }}
+    </div>
+
+    <div class="showcase-main">
+      {{- range $i, $p := $projects }}
+      <article class="showcase-panel" id="showcase-{{ $p.key }}" role="tabpanel" aria-labelledby="showcase-tab-{{ $p.key }}" data-key="{{ $p.key }}" data-video="{{ $p.video }}">
+        <p class="project-tag">{{ $p.type }}</p>
+        <h3>{{ $p.name }}</h3>
+        <p class="showcase-summary">{{ $p.summary }}</p>
+        <div class="actions">
+          {{ partial "store-buttons.html" $p.stores }}
+          <a class="button button-ghost" href="{{ $p.url }}">View project →</a>
+        </div>
+        {{- with $p.shots }}
+        <div class="showcase-shots">
+          {{- range . }}
+          {{- with resources.Get . }}<a href="{{ .RelPermalink }}">{{ with .Fill "360x203 webp q78" }}<img loading="lazy" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $p.name }} screenshot">{{ end }}</a>{{ end }}
+          {{- end }}
+        </div>
+        {{- end }}
+      </article>
+      {{- end }}
+    </div>
+
+  </div>
+</section>

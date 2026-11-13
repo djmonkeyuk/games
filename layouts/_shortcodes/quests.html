@@ -1,0 +1,4 @@
+{{- /* Quest board: inside, write "### Column title" followed by a list, for each column. */ -}}
+{{- $html := .Inner | .Page.RenderString }}
+{{- $html = replace $html "<h3" "</section><section><h3" -}}
+<div class="quest-board{{ with .Get "columns" }} quest-board-{{ . }}{{ end }}{{ with .Get "class" }} {{ . }}{{ end }}"><section>{{ $html | safeHTML }}</section></div>

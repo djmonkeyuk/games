@@ -1,0 +1,5 @@
+{{- /* Look up a project from data/projects.yaml by key. */ -}}
+{{- $key := . }}
+{{- $found := dict }}
+{{- range hugo.Data.projects }}{{ if eq .key $key }}{{ $found = . }}{{ end }}{{ end }}
+{{- return $found }}

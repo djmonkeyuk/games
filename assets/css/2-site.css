@@ -1,0 +1,373 @@
+/* Consolidated DjMonkey concept. Loads after styles.css and overrides it.
+   Greys carry the page; colour comes from the posters and the Discord bubble. */
+:root {
+  --bg: #1d1e20;
+  --surface: #2a2b2f;
+  --line: #3b3c41;
+  --text: #f1f1f2;
+  --soft: #dadadb;
+  --muted: #a9aaad;
+  --accent: #f1f1f2;
+  --discord: #525fe8;
+  --ink: #1d1e20;
+  --amber: #f4b942;
+}
+
+/* Placeholders stay amber: the one thing that should never blend in. */
+.todo { color: var(--amber); outline-color: var(--amber); background: rgba(244, 185, 66, .12); }
+
+.site-header { background: rgba(29, 30, 32, .88); }
+.brand-mark { width: 32px; height: 32px; border-radius: 50%; }
+
+/* Buttons */
+.button { border-radius: 999px; transition: transform .18s, background-color .15s, color .15s, border-color .15s; }
+.button:hover { background: #fff; border-color: #fff; transform: translateY(-2px) rotate(-1deg); }
+.button-ghost { background: transparent; color: var(--text); border-color: var(--line); }
+.button-ghost:hover { background: transparent; border-color: var(--text); }
+.actions { justify-content: center; }
+
+/* Intro */
+.hero {
+  min-height: 0;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: clamp(56px, 7vw, 96px) var(--gutter) clamp(64px, 7vw, 100px);
+}
+.hero-copy { display: flex; flex-direction: column; align-items: center; max-width: 640px; }
+.hero h1 { font-size: clamp(2.15rem, 4.6vw, 3.75rem); font-stretch: 100%; line-height: 1.04; margin: 26px 0 16px; }
+.hero .lede { margin-bottom: 22px; text-wrap: balance; }
+.hero em { font-style: italic; font-weight: 650; color: var(--text); }
+
+.wave { display: inline-block; transform-origin: 70% 80%; animation: wave 2.4s ease-in-out .6s 2; }
+.hero h1:hover .wave { animation: wave 1.2s ease-in-out; }
+@keyframes wave {
+  0%, 60%, 100% { transform: rotate(0); }
+  10%, 30% { transform: rotate(16deg); }
+  20%, 40% { transform: rotate(-8deg); }
+}
+
+.hero-avatar { position: relative; width: clamp(150px, 17vw, 200px); }
+.hero-avatar > img { display: block; width: 100%; height: auto; border-radius: 50%; transition: transform .25s; }
+.hero-avatar > img:hover { transform: rotate(-6deg) scale(1.03); }
+
+/* Speech bubbles */
+.hero-bubble, .bubble-card { position: relative; background: var(--bubble, #fff); color: var(--bubble-text, var(--ink)); }
+.hero-bubble::before {
+  content: "";
+  position: absolute;
+  left: var(--tail-x, 16px);
+  bottom: -10px;
+  width: 20px;
+  height: 20px;
+  background: inherit;
+  border-bottom-left-radius: 4px;
+  clip-path: polygon(0 100%, 0 0, 100% 0);
+}
+
+.hero-bubble {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 18px;
+  font-size: .95rem;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .35);
+  animation: bob 3s ease-in-out infinite;
+  z-index: 1;
+}
+.hero-bubble:hover, .hero-bubble:focus-visible { animation-play-state: paused; }
+.hero-bubble-discord {
+  --bubble: var(--discord);
+  --bubble-text: #fff;
+  --tilt: -3deg;
+  top: 2px;
+  left: calc(100% - 10px);
+  transform-origin: left bottom;
+  box-shadow: 0 8px 20px rgba(82, 95, 232, .35);
+}
+.hero-bubble-hire {
+  --tilt: 3deg;
+  --tail-x: calc(100% - 36px);
+  bottom: 26px;
+  right: calc(100% - 10px);
+  transform-origin: right bottom;
+  animation-delay: -1.5s;
+}
+.hero-bubble-hire::before { clip-path: polygon(100% 100%, 0 0, 100% 0); border-bottom-left-radius: 0; border-bottom-right-radius: 4px; }
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(var(--tilt)); }
+  50% { transform: translateY(-5px) rotate(var(--tilt)); }
+}
+
+/* Section headings: big and centred, with a slightly wonky underline to keep some of the mischief. */
+.section-head, .contact .section-head { margin-bottom: clamp(36px, 4.5vw, 56px); text-align: center; }
+.section-head h2 {
+  max-width: none;
+  font-size: clamp(1.75rem, 3.4vw, 2.7rem);
+  font-weight: 750;
+  font-stretch: 100%;
+  line-height: 1.08;
+}
+.section-head h2::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 6px;
+  margin: 16px auto 0;
+  border-radius: 999px;
+  background: var(--text);
+  transform: rotate(-2deg);
+}
+
+/* Icon row */
+.social-icons { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; }
+.social-icons a { position: relative; display: inline-flex; padding: 9px; color: var(--soft); border-radius: 50%; transition: color .15s; }
+.social-icons .icon { transition: transform .18s; }
+.social-icons a:hover, .social-icons a:focus-visible { color: #fff; }
+.social-icons a:hover .icon, .social-icons a:focus-visible .icon { transform: translateY(-3px) rotate(-6deg); }
+/* Tooltips read the link's aria-label, so each name is only written once. */
+.social-icons a::after, .social-icons a::before {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 4px) rotate(-2deg);
+  transition: opacity .15s, transform .15s;
+  z-index: 2;
+}
+.social-icons a::after {
+  content: attr(aria-label);
+  padding: 5px 11px;
+  border-radius: 12px;
+  color: var(--ink);
+  font-size: .82rem;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.social-icons a::before {
+  content: "";
+  width: 12px;
+  height: 7px;
+  bottom: calc(100% + 1px);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.social-icons a:hover::after, .social-icons a:hover::before,
+.social-icons a:focus-visible::after, .social-icons a:focus-visible::before {
+  opacity: 1;
+  transform: translate(-50%, 0) rotate(-2deg);
+}
+.icon { display: block; width: 26px; height: 26px; }
+.icon-small { width: 20px; height: 20px; }
+
+/* Layout */
+.section { max-width: 1240px; margin-inline: auto; }
+.community-grid, .contact-note { text-align: center; }
+
+/* Poster cards */
+.poster { border-radius: 0; background: var(--surface); }
+.poster-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 2 / 3;
+  border-radius: 14px;
+  overflow: hidden;
+  text-decoration: none;
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .35);
+  transition: transform .25s, box-shadow .25s;
+}
+.poster-card:hover, a.poster-card:focus-visible { transform: translateY(-6px) scale(1.02); box-shadow: 0 18px 36px rgba(0, 0, 0, .5); }
+.poster-card .poster { position: absolute; inset: 0; height: 100%; margin: 0; }
+.poster-card::after {
+  content: "";
+  position: absolute;
+  inset: -50% -150%;
+  background: linear-gradient(75deg, transparent 40%, rgba(255, 255, 255, .22) 48%, rgba(255, 255, 255, .4) 50%, rgba(255, 255, 255, .22) 52%, transparent 60%);
+  transform: translateX(-60%);
+  transition: transform .9s;
+  pointer-events: none;
+}
+.poster-card:hover::after, a.poster-card:focus-visible::after { transform: translateX(60%); }
+.poster-card h3 {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 44px 12px 12px;
+  margin: 0;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.22;
+  text-align: center;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, .85);
+  background: linear-gradient(to top, rgba(0, 0, 0, .88), rgba(0, 0, 0, .55) 60%, transparent);
+}
+
+/* Same width as the poster grid on djmonkey.uk: four items don't need the full page. */
+.game-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 20px; max-width: 720px; margin-inline: auto; }
+.game { text-align: center; }
+.game .poster-card h3 { padding: 34px 8px 9px; font-size: .88rem; }
+.game .project-type { margin-top: 14px; font-family: inherit; font-size: .84rem; font-weight: 600; letter-spacing: 0; }
+.game > p:not(.project-type):not(.project-links) { color: var(--soft); font-size: .88rem; line-height: 1.45; margin-top: 4px; }
+
+.credit-grid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 30px 20px; }
+.credit { text-align: center; }
+.credit:hover .poster { transform: none; }
+.credit p { margin-top: 10px; }
+
+/* Community */
+.community-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; max-width: 900px; margin-inline: auto; }
+.bubble-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 30px 28px 28px;
+  border-radius: 28px;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .3);
+  transform: rotate(-1deg);
+  transition: transform .2s;
+}
+.bubble-card:nth-child(2) { transform: rotate(1deg); }
+.bubble-card:hover, .bubble-card:focus-visible { transform: translateY(-4px) rotate(0); }
+.bubble-card h3 { font-size: 1.8rem; line-height: 1.1; font-stretch: 100%; }
+.bubble-card p { flex: 1; }
+.bubble-card span { font-weight: 700; margin-top: 8px; text-decoration: underline; text-underline-offset: 3px; }
+.bubble-card .icon { width: 34px; height: 34px; }
+.bubble-card-discord { --bubble: var(--discord); --bubble-text: #fff; }
+
+/* Studios */
+.studio-zone { margin-top: clamp(72px, 9vw, 120px); padding-top: 1px; border-top: 1px solid var(--line); }
+
+.zone-label { margin-bottom: 18px; color: var(--muted); font-weight: 650; text-align: center; }
+.services { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 900px; margin-inline: auto; }
+/* A short aside inside a service card, such as free university talks. */
+.service-note { display: flex; gap: 10px; margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: var(--bg); border: 1px dashed var(--muted); color: var(--soft); font-size: .95rem; line-height: 1.45; }
+.service-note strong { color: var(--text); }
+.service h4 { margin: 4px 0 8px; color: var(--text); font-size: 1rem; }
+.service .past-talks { margin-top: 0; }
+.service, .service:last-child {
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  transition: transform .2s;
+}
+.service:hover { transform: translateY(-4px); }
+.service h3 { font-size: 1.7rem; font-stretch: 100%; }
+.service ul { margin: 20px 0 24px; }
+/* Bottom of the card, so the three buttons line up across the row. */
+.service .button { margin-top: auto; justify-content: center; border-color: var(--muted); }
+.service .button:hover { border-color: var(--text); }
+.service li { font-size: .96rem; }
+.service li:first-child { padding-top: 7px; border-top: 1px solid var(--line); }
+.studio-zone .worked-with { margin-top: clamp(56px, 7vw, 88px); }
+/* A minor detail next to everything else, so it sinks into the background. */
+.worked-with { border: 0; }
+.worked-with h2 { font: 500 .9rem var(--display); letter-spacing: 0; color: #8b8c90; }
+.logos img { filter: brightness(0) invert(.55); }
+/* Foundry's wordmark is wide and short, so it gets less height to match the others' visual weight. */
+.logos img.logo-foundry { height: 15px; }
+@media (max-width: 680px) { .logos img.logo-foundry { height: 12px; } }
+
+.about-copy { margin-inline: auto; text-align: center; max-width: 62ch; }
+
+.contact { text-align: center; background: var(--surface); }
+.contact > p { margin-inline: auto; }
+.contact > .contact-note { margin: 24px auto 0; color: var(--muted); font-size: .95rem; }
+.contact-note a { color: var(--text); text-underline-offset: 3px; }
+
+/* Footer */
+.site-footer { flex-direction: column; align-items: center; text-align: center; }
+.site-footer .brand-mark { width: 26px; height: 26px; }
+
+/* Poster wall: frames the intro on both sides, in greyscale. */
+.hero-posters {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: auto;
+  opacity: .55;
+  filter: grayscale(1);
+  -webkit-mask-image: linear-gradient(90deg, #000, transparent 32%, transparent 68%, #000);
+  mask-image: linear-gradient(90deg, #000, transparent 32%, transparent 68%, #000);
+}
+.poster-track img { border-radius: 14px; }
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 90px;
+  background: linear-gradient(transparent, var(--bg));
+  pointer-events: none;
+}
+
+@media (max-width: 1080px) {
+  .services { grid-template-columns: 1fr; max-width: 640px; margin-inline: auto; }
+  .hero-posters { opacity: .2; -webkit-mask-image: none; mask-image: none; }
+  .poster-column:nth-child(n+5) { display: none; }
+}
+
+@media (max-width: 760px) {
+  .game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 480px; }
+}
+
+@media (max-width: 680px) {
+  .poster-column:nth-child(n+4) { display: none; }
+  .hero { padding-top: 64px; }
+  .hero-bubble { padding: 7px 12px; font-size: .8rem; }
+  .hero-bubble .icon { width: 16px; height: 16px; }
+  .hero-bubble-discord { top: -30px; left: auto; right: -62px; }
+  .hero-bubble-hire { bottom: 8px; right: auto; left: -78px; }
+  .social-icons a { padding: 7px; }
+  .community-grid { grid-template-columns: 1fr; }
+  .game-grid { gap: 28px 14px; }
+  .credit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
+  .poster-card h3 { font-size: .86rem; padding: 34px 8px 9px; }
+  .service, .service:last-child { padding: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave, .hero h1:hover .wave { animation: none; }
+  .hero-bubble { animation: none; transform: rotate(var(--tilt)); }
+  .hero-avatar > img, .button, .social-icons a, .social-icons a::after, .social-icons a::before, .social-icons .icon, .poster-card, .poster-card::after, .bubble-card, .service { transition: none; }
+  .poster-card::after { display: none; }
+}
+
+/* Past talks: under the two service cards, so the cards stay the same size. */
+.talks-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 20px 36px; max-width: 900px; margin: 20px auto 0; padding: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; }
+.talks-panel h3 { margin-bottom: 4px; font-size: 1.7rem; font-stretch: 100%; line-height: 1.1; }
+.talks-panel .service-note { margin-top: 12px; }
+.talks-panel .past-talks { list-style: none; padding: 0; margin: 0; color: var(--muted); font-size: .96rem; }
+.talks-panel .past-talks li { padding: 9px 0; border-top: 1px solid var(--line); line-height: 1.45; }
+.talks-panel .past-talks li:first-child { padding-top: 0; border-top: 0; }
+.talks-panel strong { color: var(--text); font-weight: 600; }
+@media (max-width: 1080px) { .talks-panel { grid-template-columns: minmax(0, 1fr); max-width: 640px; } }
+@media (max-width: 680px) { .talks-panel { padding: 22px; } }
+.talks-panel .past-talks a { color: var(--text); text-underline-offset: 3px; }
+
+/* Hire me: intro, skills, past talks and studio logos in one closing section. */
+.studio-zone #credits { padding-top: clamp(48px, 6vw, 80px); }
+.contact .hire-intro { max-width: 62ch; font-size: 1.08rem; }
+.hire-skills { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 1080px; margin: clamp(40px, 5vw, 64px) auto 0; text-align: left; }
+.hire-skills li { padding: 22px; background: var(--bg); border: 1px solid var(--line); border-radius: 18px; }
+.hire-icon { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); font-size: 1.3rem; }
+.hire-skills h3 { margin-bottom: 8px; font-size: 1.15rem; font-stretch: 100%; line-height: 1.2; }
+.hire-skills p { color: var(--soft); font-size: .95rem; line-height: 1.5; }
+.contact .talks-panel { max-width: 1080px; margin-top: 16px; text-align: left; background: var(--bg); }
+.contact .worked-with { margin-top: clamp(40px, 5vw, 64px); padding-inline: 0; }
+.contact .worked-with h3 { font: 500 .9rem var(--display); color: #8b8c90; }
+@media (max-width: 1080px) { .hire-skills { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; } .contact .talks-panel { max-width: 760px; } }
+@media (max-width: 680px) { .hire-skills { grid-template-columns: minmax(0, 1fr); } .hire-skills li { padding: 18px; } }

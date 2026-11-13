@@ -1,40 +1,32 @@
 ---
-author: "DjMonkey"
-title: "🧰 Tools"
-date: "2019-06-21"
-description: ""
-ShowToc: false
-ShowBreadCrumbs: false
-layout: guides-bba
+title: "Tools"
+description: "How to use procedural tools in the Base Building App."
+navTitle: "Tools"
+emoji: "🧰"
+group: "Building"
+weight: 9
 ---
 
-Tools are convenient objects you can add to the scene that can allow you to add parts in a faster and procedural way.
+Tools are convenient objects you can add to the scene that let you add parts in a faster and procedural way.
 
-You can find these tools in the "Tools" section of the Part Drawer at the bottom of the screen.
+You can find them in the "Tools" section of the Part Drawer at the bottom of the screen.
 
-![alt text](/images/nms-bba/guides/guide_tools_1.png)
+![The Tools section of the Part Drawer](/images/nms-bba/guides/guide_tools_1.png)
 
-Tools are shown as red in the scene.
+Tools are shown as red in the scene. Selecting one will present its options in the properties panel, which are slightly different depending on the tool type.
 
-Selecting a tool in the scene will present their own options in the properties panel that allow you to configure their settings.
+![Tool options in the properties panel](/images/nms-bba/guides/guide_tools_2.png)
 
-The settings are slightly different depending on which tool type is selected.
+The `Paste Objects to Scene` button pastes a copy of each base part represented by the tool into the scene, letting you further tweak individual base parts away from the tool. Tools are supported by the `Export to NMS` function, so pasting objects this way is completely optional.
 
-![alt text](/images/nms-bba/guides/guide_tools_2.png)
+![The Paste Objects to Scene button](/images/nms-bba/guides/guide_tools_6.png)
 
-The `Paste Objects to Scene` button allows you to paste a copy of each base part represented by the tool into the scene, allowing you to further tweak individual base parts away from the tool. Tools are supported by the `Export to NMS` function, so pasting objects in this was is completely optional.
+## What they can create
 
-![alt text](/images/nms-bba/guides/guide_tools_6.png)
+![An example of a tool result](/images/nms-bba/guides/guide_tools_3.png)
 
-Here's a few examples of what the tools can create.
+{{< pair "/images/nms-bba/guides/guide_tools_4.png" "An example of a tool result" "/images/nms-bba/guides/guide_tools_5.png" "An example of a tool result" >}}
 
-![alt text](/images/nms-bba/guides/guide_tools_3.png)
-
-![alt text](/images/nms-bba/guides/guide_tools_4.png)
-
-![alt text](/images/nms-bba/guides/guide_tools_5.png)
-
-
-> TIP: Tools can also be used in Prefabs and the Base Save system.
-> 
-> But remember that they will be lost when Importing/Exporting to the game!
+{{< callout >}}
+**Tip:** tools can also be used in prefabs and the base save system, but remember that they will be lost when importing or exporting to the game!
+{{< /callout >}}

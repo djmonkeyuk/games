@@ -1,27 +1,24 @@
 ---
-author: "DjMonkey"
-title: "🚀 Exporting to No Man's Sky"
-date: "2019-06-21"
-description: ""
-ShowToc: false
-ShowBreadCrumbs: false
-layout: guides-bbb
+title: "Exporting to NMS"
+description: "How to export your base from Blender back into No Man's Sky."
+navTitle: "Exporting to NMS"
+emoji: "🚀"
+group: "Moving your builds"
+weight: 4
 ---
 
-Please view the [Importing from NMS](/no-mans-sky-base-builder-blender/guides/importing-from-nms/) guide if you haven't already. You will need to be familiar with Save Editing and your base data location before proceeding.
+{{< callout >}}
+New to this? Please view the [Importing from NMS](/no-mans-sky-base-builder-blender/guides/importing-from-nms/) guide first. You will need to be familiar with save editing and your base data location before proceeding.
+{{< /callout >}}
 
-When you are happy with the modifications you've made to your base using Blender, we can export this back into the game.
+When you are happy with the modifications you've made to your base using Blender, you can export it back into the game. This is basically the reverse of the importing process.
 
-This basically is the reverse of the [Importing from NMS](/no-mans-sky-base-builder-blender/guides/importing-from-nms/) process.
+1. Navigate to the File options within the Blender side bar for the add-on and select `Export NMS`. This will directly place the contents of the Blender scene into your clipboard.
 
-When you're ready, navigate to the File options within the Blender side bar for the add-on and select `Export NMS`
+   ![The Export NMS button in the add-on side bar](/images/nms-bbb/guides/guides3.png)
 
-![alt text](/images/nms-bbb/guides/guides3.png)
+1. Paste this text back into the same location you previously copied this base from.
 
-This will directly place the contents of the Blender scene into your clipboard.
+1. After you've successfully pasted your new data into your save file, close the JSON editor and make sure you save the data applied to your save file (you may be prompted to save in your chosen save editor tool).
 
-You now need to Paste this text back into the same location you previously copied this base from. 
-
-After you've successfully pasted your new data into your save file, close the JSON editor and make sure you save the data applied to your save file (you may be prompted to save in your chosen Save Editor tool). 
-
-You can now load up No Man's Sky see your changes in-game!
+You can now load up No Man's Sky and see your changes in-game!

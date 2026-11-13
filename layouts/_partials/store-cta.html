@@ -1,0 +1,11 @@
+{{- /* "Get the game" box for a project key. */ -}}
+{{- with partial "project.html" . }}
+<aside class="store-cta">
+  <a class="poster-card" href="{{ .url }}">{{ partial "img.html" (dict "src" .poster "width" 120 "class" "poster" "alt" (printf "%s poster" .name)) }}</a>
+  <div>
+    <h2>{{ .name }}</h2>
+    <p>{{ .summary }}</p>
+    <div class="actions">{{ partial "store-buttons.html" .stores }}</div>
+  </div>
+</aside>
+{{- end }}

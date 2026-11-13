@@ -1,0 +1,72 @@
+# Text and lists on the home page that aren't films or projects.
+lede: >-
+  I'm a British game developer and technical artist based in West Sussex. Creator of *Neon Pulse*,
+  *Tales from The Dancing Moon* and the *No Man's Sky* base-building tools. I work for studios on
+  rigging, artist tools and Unreal Engine.
+
+logos:   # files in assets/images/logos/, shown in this order
+  - { name: Foundry, file: foundry.svg, class: logo-foundry }
+  - { name: MPC, file: mpc.png }
+  - { name: DNEG, file: dneg.svg }
+  - { name: Agora Studio, file: agora-studio.svg }
+  - { name: Meta, file: meta.svg }
+
+# The "Hire me" section at the bottom of the home page.
+hire:
+  intro: >-
+    I'm generally available for new work, full-time or freelance. I join your team, work inside your
+    process and task software (including Jira and Notion), and build what your artists need.
+    Email me to get in touch.
+  skills:
+    - icon: "🦴"
+      title: Creatures and characters
+      text: Over ten years specialising in creatures and characters for film VFX, from rigging to the tools around it. Rigs and tools that are intuitive and easy for animators to pick up, so they can focus on the performance.
+    - icon: "🛠️"
+      title: Artist tools and pipeline
+      text: Tools in Python and other languages that take the slow, repetitive work off artists, from rigging frameworks to full desktop apps and add-ons.
+    - icon: "🎮"
+      title: Unreal Engine and game design
+      text: Blueprints, editor tooling and gameplay. I design and release my own games, so I know the whole journey from prototype to store page.
+    - icon: "🕺"
+      title: Animation and real-time tech
+      text: Animation features and character tech for real-time engines and VR, built to run fast and feel natural.
+    - icon: "🤖"
+      title: AI-assisted workflows
+      text: Bringing AI tools into your pipeline where they actually help, so artists spend their time on the creative work.
+    - icon: "🎤"
+      title: Talks and teaching
+      text: Talks, workshops, guest lectures, panels and podcasts.
+
+# Not shown at the moment: the two "ways to hire me" cards that used to sit above the films.
+services:
+  - title: Full-time or freelance
+    text: Hire me onto your team, as an employee or on a freelance contract. I work inside your process and your task software, including Jira and Notion.
+    items:
+      - "**Rigging:** creatures and characters"
+      - "**Artist tools:** Python, C++ and other languages"
+      - "**Unreal Engine:** Blueprints, editor tooling and game design"
+      - "**AI tools:** bringing AI-assisted workflows into your pipeline"
+  - title: Public speaking
+    text: Book me for a talk, workshop or guest lecture. I share what I've learned across film VFX, the tech industry and releasing my own games.
+    note: "**Universities:** talks for students can be free of charge. Get in touch if you run a games or VFX course."
+    items:
+      - "**Talks:** rigging, artist tools and Unreal Engine, for conferences and studios"
+      - "**Workshops:** hands-on rigging, Python and Blueprints"
+      - "**Guest lectures:** game and VFX courses"
+      - "**Panels and podcasts:** moving between film, big tech and indie games"
+
+# Shown in the Hire me section, newest first.
+talksTitle: Past publications, talks and interviews
+talks:
+  - "**Epic Games Store, 2026:** [Tales from The Dancing Moon turns a Welsh coastal village upside down](https://store.epicgames.com/news/tales-from-the-dancing-moon-interview-djmonkey-welsh-village-rhossili), an interview on turning a decade of short stories into the game"
+  - "**Developer conference, 2025:** stage demo of new animation features in a UGC platform, for third-party developers"
+  - "**Technical Artist Summit, 2023:** stage demo of how we built full-body legs for VR avatars"
+  - "**SIGGRAPH, 2019:** From Comic Book to Movie Screen: Achieving Symbiosis between Rigging and Creature Effects for Venom"
+  - "**DigiPro, 2018:** Abstract rigging concepts for a future-proof framework design"
+
+about:
+  - "I'm a storyteller, technical artist and all-round game developer: a creative at heart who loves the mix of art and technology."
+  - "I spent over ten years in film visual effects, bringing CG characters and creatures to life. Along the way I found I'm happiest helping other artists unlock their potential through tooling."
+  - "For players, that turned into free tools for building bases in No Man's Sky. For me, it turned into making my own games."
+
+email: hello@djmonkey.uk

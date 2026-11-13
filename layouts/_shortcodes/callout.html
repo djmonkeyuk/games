@@ -1,0 +1,2 @@
+{{- /* {{< callout >}}Text{{< /callout >}}, or {{< callout warning >}} for a warning. */ -}}
+<div class="callout{{ if eq (.Get 0) "warning" }} callout-warning{{ end }}">{{ .Inner | .Page.RenderString }}</div>

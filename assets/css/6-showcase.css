@@ -1,0 +1,91 @@
+/* "Things I've made" showcase on the home page. */
+.showcase { position: relative; isolation: isolate; overflow: hidden; margin-top: clamp(24px, 4vw, 48px); padding: clamp(56px, 7vw, 96px) var(--gutter); border-block: 1px solid var(--line); }
+
+/* Background: still image first, then the muted video fades in over it. */
+.showcase-bg { position: absolute; inset: 0; z-index: -1; container-type: size; background: var(--bg); }
+.showcase-backdrop { position: absolute; inset: -30px; opacity: 0; transition: opacity .6s; }
+.showcase-backdrop.is-active { opacity: 1; }
+.showcase-backdrop img { width: 100%; height: 100%; object-fit: cover; filter: blur(14px) saturate(1.1); opacity: .5; }
+.showcase-video iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100cqw, 177.78cqh);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(1.15);
+  filter: blur(10px) saturate(1.2);
+  opacity: 0;
+  transition: opacity 1s;
+}
+.showcase-video iframe.is-ready { opacity: .8; }
+.showcase-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(270deg, rgba(29, 30, 32, .9) 0%, rgba(29, 30, 32, .62) 48%, rgba(29, 30, 32, .3) 100%),
+    linear-gradient(var(--bg), transparent 18%, transparent 82%, var(--bg));
+}
+
+/* Layout: the list on the left, details on the right. */
+.showcase-inner { display: grid; grid-template-columns: minmax(260px, 1fr) minmax(0, 1.45fr); gap: clamp(32px, 5vw, 72px); align-items: center; max-width: 1240px; margin-inline: auto; }
+.showcase-head { position: relative; max-width: 1240px; margin: 0 auto clamp(32px, 4vw, 52px); }
+.showcase-head h2::after { background: var(--project); transition: background-color .3s; }
+.showcase-panel h3 { margin: 6px 0 14px; font-size: clamp(2.2rem, 4.4vw, 3.6rem); font-stretch: 100%; line-height: 1.04; }
+.showcase-panel .project-tag { color: var(--project); }
+.showcase-summary { max-width: 46ch; margin-bottom: 22px; color: var(--soft); font-size: 1.1rem; }
+.showcase-panel .actions { justify-content: flex-start; }
+.showcase-panel .button-primary { background: var(--project); border-color: var(--project); color: var(--ink); }
+.showcase-panel .button-ghost { background: rgba(29, 30, 32, .55); border-color: var(--muted); }
+.showcase-panel[hidden] { display: none; }
+.showcase-panel:not([hidden]) { animation: showcase-in .35s ease-out; }
+@keyframes showcase-in { from { opacity: 0; transform: translateY(8px); } }
+
+.showcase-shots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 640px; margin-top: 28px; }
+.showcase-shots a { display: block; overflow: hidden; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .12); box-shadow: 0 8px 18px rgba(0, 0, 0, .35); transition: transform .2s; }
+.showcase-shots a:hover, .showcase-shots a:focus-visible { transform: translateY(-3px) rotate(-1deg); }
+.showcase-shots img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+
+/* Project list */
+.showcase-list { display: grid; gap: 10px; }
+.showcase-tab {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 10px 14px 10px 10px;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-left: 4px solid transparent;
+  border-radius: 16px;
+  background: rgba(29, 30, 32, .6);
+  backdrop-filter: blur(6px);
+  color: var(--soft);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color .15s, border-color .15s, transform .18s;
+}
+.showcase-tab:hover { background: rgba(42, 43, 47, .85); transform: translateX(3px); }
+.showcase-tab[aria-selected="true"] { border-color: rgba(255, 255, 255, .18); border-left-color: var(--project); background: rgba(42, 43, 47, .92); color: var(--text); }
+.showcase-tab img { width: 48px; height: auto; aspect-ratio: 2 / 3; flex: none; object-fit: cover; border-radius: 6px; }
+.showcase-tab strong { display: block; font-size: 1rem; line-height: 1.25; }
+.showcase-tab small { display: block; margin-top: 2px; color: var(--project); font-size: .82rem; font-weight: 600; }
+.showcase-tab:focus-visible { outline: 2px solid var(--project); outline-offset: 2px; }
+
+@media (max-width: 900px) {
+  .showcase-inner { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .showcase-list { order: -1; display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x mandatory; }
+  .showcase-tab { flex: 0 0 auto; width: auto; max-width: 240px; scroll-snap-align: start; border-left-width: 1px; border-bottom: 3px solid transparent; }
+  .showcase-tab[aria-selected="true"] { border-left-color: rgba(255, 255, 255, .18); border-bottom-color: var(--project); }
+  .showcase-tab img { width: 36px; }
+  .showcase-tab:hover { transform: none; }
+  .showcase-shade { background: rgba(29, 30, 32, .78); }
+  .showcase-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase-backdrop, .showcase-video iframe, .showcase-tab, .showcase-shots a { transition: none; }
+  .showcase-panel:not([hidden]) { animation: none; }
+}

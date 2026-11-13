@@ -1,186 +1,35 @@
-languageCode: en-us
-title: DjMonkey's Games and Tools
+# DjMonkey site. Templates live in layouts/, styles and scripts in assets/, and the
+# home page lists in data/. See README.md for how to add news, guides and films.
 baseURL: "https://djmonkey.uk/"
-theme: ["PaperMod", "hugo-shortcode-gallery"]
-
-
+locale: en-GB
+title: DjMonkey
 enableRobotsTXT: true
 buildDrafts: false
 buildFuture: false
-buildExpired: false
 
-minify:
-  disableXML: true
-  minifyOutput: true
+# No tag, category or search pages; the old addresses redirect to News (see content/posts/_index.md).
+disableKinds: [taxonomy, term]
 
 params:
-  env: production # to enable google analytics, opengraph, twitter-cards and schema.
-  title: ExampleSite
-  description: "ExampleSite description"
-  keywords: [Blog, Portfolio, PaperMod]
-  author: false
-  # author: ["Me", "You"] # multiple authors
-  images: ["<link or path of image for opengraph, twitter-cards>"]
-  DateFormat: "January 2, 2006"
-  defaultTheme: dark # dark, light, auto
-  disableThemeToggle: true
+  description: Games and modding tools from DjMonkey, plus technical art for studios, full-time or freelance, and public speaking.
 
-  ShowReadingTime: false
-  ShowShareButtons: false
-  ShowPostNavLinks: false
-  ShowBreadCrumbs: false
-  ShowCodeCopyButtons: false
-  ShowWordCount: false
-  ShowRssButtonInSectionTermList: false
-  UseHugoToc: true
-  disableSpecial1stPost: false
-  disableScrollToTop: false
-  comments: false
-  hidemeta: false
-  hideSummary: false
-  showtoc: true
-  tocopen: false
-  mainsections: ["posts"]
+outputs:
+  home: [HTML, RSS]
+  section: [HTML, RSS]
 
-  assets:
-    # disableHLJS: true # to disable highlight.js
-    # disableFingerprinting: true
-    favicon: "favicon.ico"
-    favicon16x16: "favicon-16x16.png"
-    favicon32x32: "favicon-32x32.png"
-    apple_touch_icon: "apple-touch-icon.png"
-    safari_pinned_tab: "apple-touch-icon.png"
+minify:
+  minifyOutput: true
 
-  label:
-    text: "DjMonkey Publishing"
-    icon: /images/profile2.png
-    iconHeight: 35
+imaging:
+  resampleFilter: Lanczos
+  webp:
+    quality: 82
+  jpeg:
+    quality: 82
 
-  # profile-mode
-  profileMode:
-    enabled: true # needs to be explicitly set
-    title: "Hi there, I'm DjMonkey \U0001F44B"
-    subtitle: |
-      I'm a british game developer and tools programmer based in West Sussex.<br/>
-      Creator of ***Neon Pulse***, ***Tales from The Dancing Moon***,<br /> and the ***No Man's Sky*** base-building modding tools.
-    imageUrl: "/images/profile2.png"
-    imageWidth: 200
-    imageHeight: 200
-    imageTitle: It's me!
-    discordBubble: "Join my Discord!"
-    buttonsHeading: "Current Projects"
-    buttons:
-      - name: "Neon Pulse"
-        url: neon-pulse
-        poster: /images/posters/neon-pulse.png
-      - name: "Tales from The Dancing Moon"
-        url: tales-from-the-dancing-moon
-        poster: /images/posters/tales-from-the-dancing-moon.png
-      - name: "No Man's Sky - Base Building App"
-        url: no-mans-sky-base-builder-app
-        poster: /images/posters/no-mans-sky-base-builder-app.png
-      - name: "No Man's Sky - Base Blender Extension"
-        url: no-mans-sky-base-builder-blender
-        poster: /images/posters/no-mans-sky-base-builder-blender.png
-    filmsHeading: "DjMonkey's work has also contributed to the film industry in the following works."
-    films:
-      - name: "Maleficent"
-        poster: /images/posters/films/maleficent.jpg
-      - name: "Cinderella"
-        poster: /images/posters/films/cinderella.jpg
-      - name: "X-Men: Days of Future Past"
-        poster: /images/posters/films/x-men-days-of-future-past.jpg
-      - name: "A Cure for Wellness"
-        poster: /images/posters/films/a-cure-for-wellness.jpg
-      - name: "Captain America: Civil War"
-        poster: /images/posters/films/captain-america-civil-war.jpg
-      - name: "Ron's Gone Wrong"
-        poster: /images/posters/films/rons-gone-wrong.jpg
-      - name: "Monster Trucks"
-        poster: /images/posters/films/monster-trucks.jpg
-      - name: "Pacific Rim: Uprising"
-        poster: /images/posters/films/pacific-rim-uprising.jpg
-
-
-  # home-info mode
-  homeInfoParams:
-    Title: "Hi there, I'm DjMonkey \U0001F44B"
-    Content: |
-      Game developer based in West Sussex in the UK. Developer of ***Neon Pulse***, ***Tales from The Dancing Moon***, and tinkerer of No Man's Sky base-building tools.
-
-  socialIcons:
-    - name: patreon
-      url: "https://www.patreon.com/cw/DjMonkeyUK"
-    - name: steam
-      url: "https://store.steampowered.com/developer/djmonkey"
-    - name: discord
-      url: "https://discord.gg/kpGVRKPn5W"
-    - name: threads
-      url: "https://threads.com/djmonkeyuk"
-    - name: instagram
-      url: "https://instagram.com/djmonkeyuk"
-    - name: x
-      url: "https://x.com/djmonkeyuk"
-    - name: youtube
-      url: "https://youtube.com/@djmonkeydev"
-    # - name: substack
-    #   url: "https://djmonkeyuk.substack.com/"
-    - name: github
-      url: "https://github.com/djmonkeyuk"
-
-  analytics:
-    google:
-      SiteVerificationTag: "XYZabc"
-    bing:
-      SiteVerificationTag: "XYZabc"
-    yandex:
-      SiteVerificationTag: "XYZabc"
-
-  cover:
-    hidden: true # hide everywhere but not in structured data
-    hiddenInList: true # hide on list pages and home
-    hiddenInSingle: true # hide on single page
-
-  # editPost:
-  #   URL: "https://github.com/<path_to_repo>/content"
-  #   Text: "" # edit text
-  #   appendFilePath: true # to append file path to Edit link
-
-  # for search
-  # https://fusejs.io/api/options.html
-  fuseOpts:
-    isCaseSensitive: false
-    shouldSort: true
-    location: 0
-    distance: 1000
-    threshold: 0.4
-    minMatchCharLength: 0
-    limit: 10 # refer: https://www.fusejs.io/api/methods.html#search
-    keys: ["title", "permalink", "summary", "content"]
-menu:
-  main:
-    - identifier: news
-      name: News
-      url: /News
-      weight: 10
-    - identifier: tales
-      name: Tales from The Dancing Moon
-      url: /tales-from-the-dancing-moon
-      weight: 20
-    - identifier: pulse
-      name: Neon Pulse
-      url: /neon-pulse
-      weight: 40
-# Read: https://github.com/adityatelange/hugo-PaperMod/wiki/FAQs#using-hugos-syntax-highlighter-chroma
-pygmentsUseClasses: true
 markup:
   goldmark:
     renderer:
-      unsafe: true
+      unsafe: true   # allows the odd bit of HTML in Markdown, such as <kbd>
   highlight:
     noClasses: false
-    # anchorLineNos: true
-    # codeFences: true
-    # guessSyntax: true
-    # lineNos: true
-    # style: monokai

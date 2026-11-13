@@ -1,0 +1,8 @@
+<footer class="site-footer">
+  <ul class="social-icons" aria-label="Find me online">
+    {{- range where hugo.Data.social "footer" true }}
+    <li><a href="{{ .url }}" aria-label="{{ .name }}">{{ partial "icon.html" (dict "name" .icon "small" true) }}</a></li>
+    {{- end }}
+  </ul>
+  <p>{{ partial "img.html" (dict "src" "images/profile2.png" "width" 64 "class" "brand-mark" "alt" "") }} <span>DjMonkey: games, tools and technical art.</span></p>
+</footer>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale | default "en-GB" }}">
+<head>
+  {{- partial "head.html" . }}
+</head>
+{{- /* The accent colour comes from the page, its game (news posts), or the nearest section that sets one (guides). */ -}}
+{{- $accent := .Params.accent | default .Params.game }}
+{{- if not $accent }}{{ range .Ancestors }}{{ if and (not $accent) .Params.accent }}{{ $accent = .Params.accent }}{{ end }}{{ end }}{{ end }}
+<body class="{{ with $accent }}project-{{ . }}{{ else }}project-news{{ end }}">
+  <a class="skip" href="#main">Skip to content</a>
+  {{- partial "header.html" . }}
+  <main id="main">
+    {{- block "main" . }}{{ end }}
+  </main>
+  {{- partial "footer.html" . }}
+  {{- $js := slice (resources.Get "js/project.js") }}
+  {{- if .IsHome }}{{ $js = $js | append (resources.Get "js/hero.js") (resources.Get "js/showcase.js") }}{{ end }}
+  {{- with $js | resources.Concat (printf "js/%s.js" (cond .IsHome "home" "site")) | minify | fingerprint }}
+  <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+  {{- end }}
+</body>
+</html>

@@ -1,0 +1,2 @@
+{{- /* Click-to-play YouTube thumbnail. Params: id, alt. Falls back to the smaller thumbnail if there's no HD one. */ -}}
+<a class="video" href="https://www.youtube.com/watch?v={{ .id }}" data-video="{{ .id }}"><img loading="lazy" src="https://i.ytimg.com/vi/{{ .id }}/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/{{ .id }}/hqdefault.jpg'" alt="{{ .alt }}"></a>

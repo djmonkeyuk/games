@@ -1,0 +1,5 @@
+{{- /* Before and after: {{< compare before="/images/a.png" after="/images/b.png" beforeLabel="Before" afterLabel="After" >}} */ -}}
+<div class="compare">
+  <figure><figcaption>{{ .Get "beforeLabel" | default "Before" }}</figcaption>{{ partial "zoom.html" (dict "src" (.Get "before") "alt" (.Get "beforeAlt" | default (.Get "beforeLabel"))) }}</figure>
+  <figure><figcaption>{{ .Get "afterLabel" | default "After" }}</figcaption>{{ partial "zoom.html" (dict "src" (.Get "after") "alt" (.Get "afterAlt" | default (.Get "afterLabel"))) }}</figure>
+</div>

@@ -1,0 +1,52 @@
+# The games and tools shown on the home page, in "More things I've made", and in store boxes on news posts.
+# Order here is the order on the page.
+- key: tales
+  name: Tales from The Dancing Moon
+  url: /tales-from-the-dancing-moon/
+  poster: images/posters/tales-from-the-dancing-moon.png
+  type: Game · Unreal Engine
+  summary: Mystery RPG and life-sim. Out now on Steam, Epic Games Store and Nintendo Switch.
+  # Home page showcase: background video (YouTube ID), still backdrop, and four small screenshots.
+  video: SWwL7Lj52zo
+  backdrop: images/tftdm/1.png
+  shots: [images/tftdm/2.png, images/tftdm/5.png, images/tftdm/9.png, images/tftdm/12.png]
+  stores:
+    - { store: steam, label: Steam, url: "https://store.steampowered.com/app/1782420/Tales_from_The_Dancing_Moon/" }
+    - { store: epic, label: Epic Games, url: "https://store.epicgames.com/en-US/p/tales-from-the-dancing-moon-8ee7c4" }
+    - { store: eshop, label: Nintendo eShop, url: "https://www.nintendo.com/us/store/products/tales-from-the-dancing-moon-switch/" }
+
+- key: neon
+  name: Neon Pulse
+  url: /neon-pulse/
+  poster: images/posters/neon-pulse.png
+  type: Game · Unreal Engine
+  summary: City-building card game with a monthly Steam leaderboard. Wishlist open on Steam.
+  backdrop: images/neon-circuit/residential.gif   # no trailer yet, so the animated clip plays instead
+  shots: [images/neon-gallery/2b.png, images/neon-gallery/3B.png, images/neon-gallery/6b.png, images/neon-gallery/Codex.png]
+  stores:
+    - { store: steam, label: Wishlist on Steam, url: "https://store.steampowered.com/app/4390100/Neon_Pulse/" }
+
+- key: app
+  name: No Man's Sky Base Building App
+  url: /no-mans-sky-base-builder-app/
+  poster: images/posters/no-mans-sky-base-builder-app.png
+  type: Tool · App
+  summary: "Free app for building No Man's Sky bases and corvettes, with prefabs and textured previews."
+  video: HkwnxhF1Elg
+  backdrop: images/nms-bba/index/irongiant.png
+  shots: [images/nms-bba/index/tools.png, images/nms-bba/index/the_anomaly.png, images/nms-bba/index/photomode.png, images/nms-bba/index/prefab_sharing.png]
+  stores:
+    - { store: primary, label: Download from Nexus Mods, url: "https://www.nexusmods.com/nomanssky/mods/2598" }
+
+- key: blender
+  name: No Man's Sky Base Builder for Blender
+  url: /no-mans-sky-base-builder-blender/
+  poster: images/posters/no-mans-sky-base-builder-blender.png
+  type: Tool · Blender add-on
+  summary: Python add-on for building and editing No Man's Sky bases in Blender. In public use since 2019.
+  video: eB-lbhFU-Js
+  backdrop: images/nms-bbb/guides/guides1.png
+  shots: [images/nms-bbb/guides/guides1.png, images/nms-bbb/guides/guides2.png, images/nms-bbb/guides/guides3.png, images/nms-bbb/guides/guide_install5.png]
+  stores:
+    - { store: primary, label: Nexus Mods, url: "https://www.nexusmods.com/nomanssky/mods/984" }
+    - { store: ghost, label: GitHub, url: "https://github.com/djmonkeyuk/nms-base-builder" }

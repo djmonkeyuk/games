@@ -1,0 +1,5 @@
+{{- /* Text beside a screenshot: {{< intro image="/images/x.png" alt="…" >}}## Heading\nText{{< /intro >}} */ -}}
+<section class="guide-intro"{{ with .Get "id" }} id="{{ . }}"{{ end }}>
+  <div>{{ .Inner | .Page.RenderString }}</div>
+  {{ with .Get "image" }}{{ partial "zoom.html" (dict "src" . "alt" ($.Get "alt")) }}{{ end }}
+</section>
