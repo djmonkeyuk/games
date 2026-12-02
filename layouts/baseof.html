@@ -13,8 +13,10 @@
     {{- block "main" . }}{{ end }}
   </main>
   {{- partial "footer.html" . }}
+  {{- /* href="#" goes back to the top of the page without any script. */}}
+  <a class="to-top" href="#" aria-label="Back to top"><span aria-hidden="true">↑</span></a>
   {{- $js := slice (resources.Get "js/project.js") }}
-  {{- if .IsHome }}{{ $js = $js | append (resources.Get "js/hero.js") (resources.Get "js/showcase.js") }}{{ end }}
+  {{- if .IsHome }}{{ $js = $js | append (resources.Get "js/hero.js") (resources.Get "js/showcase.js") (resources.Get "js/credits.js") }}{{ end }}
   {{- with $js | resources.Concat (printf "js/%s.js" (cond .IsHome "home" "site")) | minify | fingerprint }}
   <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
   {{- end }}

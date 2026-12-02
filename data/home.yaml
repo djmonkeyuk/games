@@ -1,8 +1,8 @@
 # Text and lists on the home page that aren't films or projects.
 lede: >-
-  I'm a British game developer and technical artist based in West Sussex. Creator of *Neon Pulse*,
-  *Tales from The Dancing Moon* and the *No Man's Sky* base-building tools. I work for studios on
-  rigging, artist tools and Unreal Engine.
+  I'm a British technical artist and game developer based in West Sussex. I've spent over ten years
+  on rigging, artist tools and character tech across film VFX, VR and games. In my own time I make
+  games and tools: *Neon Pulse*, *Tales from The Dancing Moon* and the *No Man's Sky* base-building tools.
 
 logos:   # files in assets/images/logos/, shown in this order
   - { name: Foundry, file: foundry.svg, class: logo-foundry }

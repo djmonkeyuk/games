@@ -1,4 +1,4 @@
-/* "Things I've made" showcase on the home page. */
+/* "Personal projects" showcase on the home page. */
 .showcase { position: relative; isolation: isolate; overflow: hidden; margin-top: clamp(24px, 4vw, 48px); padding: clamp(56px, 7vw, 96px) var(--gutter); border-block: 1px solid var(--line); }
 
 /* Background: still image first, then the muted video fades in over it. */

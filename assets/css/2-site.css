@@ -371,3 +371,67 @@
 .contact .worked-with h3 { font: 500 .9rem var(--display); color: #8b8c90; }
 @media (max-width: 1080px) { .hire-skills { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; } .contact .talks-panel { max-width: 760px; } }
 @media (max-width: 680px) { .hire-skills { grid-template-columns: minmax(0, 1fr); } .hire-skills li { padding: 18px; } }
+
+/* Professional work now sits straight under the intro, so the studio zone needs no divider. */
+.studio-zone { margin-top: 0; border-top: 0; }
+
+/* My works: Films / Games filter, shown once the script has loaded. */
+.credit-filter { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: calc(-1 * clamp(12px, 2vw, 24px)) 0 clamp(28px, 4vw, 44px); }
+.credit-filter button { padding: 8px 18px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--soft); font: inherit; font-weight: 650; cursor: pointer; transition: background-color .15s, color .15s, border-color .15s; }
+.credit-filter button:hover { border-color: var(--text); color: var(--text); }
+.credit-filter button[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--ink); }
+.credit[hidden] { display: none; }
+/* A credit without a poster yet: a plain card with the title in the middle. */
+.poster-card-plain { background: linear-gradient(160deg, #3a3b40, var(--surface) 60%); }
+.poster-card-plain h3 { inset: 0; display: grid; place-items: center; padding: 16px; background: none; font-size: 1.15rem; }
+@media (prefers-reduced-motion: reduce) { .credit-filter button { transition: none; } }
+/* Community closes the page after the projects banner: less room above, and clear space before the footer line. */
+#community { padding-top: clamp(40px, 5vw, 64px); padding-bottom: clamp(56px, 7vw, 96px); }
+
+/* My works: cards for my own games jump to "Personal projects", so they carry a badge saying so. */
+.credit-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(29, 30, 32, .82);
+  border: 1px solid rgba(255, 255, 255, .28);
+  color: #fff;
+  font-size: .75rem;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, .4);
+  transition: background-color .15s, color .15s;
+}
+.poster-card-jump:hover .credit-badge, .poster-card-jump:focus-visible .credit-badge { background: #fff; color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .credit-badge { transition: none; } }
+
+/* My works: "View more" under the grid. */
+.credit-more { margin-top: clamp(28px, 4vw, 44px); }
+
+/* Back to top: always in the bottom-right corner. */
+.to-top {
+  position: fixed;
+  right: clamp(14px, 2.5vw, 28px);
+  bottom: clamp(14px, 2.5vw, 28px);
+  z-index: 15;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(42, 43, 47, .9);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .4);
+  transition: transform .18s, background-color .15s, color .15s;
+}
+.to-top:hover, .to-top:focus-visible { background: #fff; color: var(--ink); transform: translateY(-3px); }
+@media (max-width: 680px) { .to-top { width: 42px; height: 42px; } }
+@media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }
+.credit-filter[hidden], .credit-more[hidden] { display: none; }

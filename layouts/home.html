@@ -18,35 +18,27 @@
   </div>
 </section>
 
-{{ partial "showcase.html" . }}
-
-<section class="section" id="community">
-  <header class="section-head"><h2>Come say hi</h2></header>
-  <div class="community-grid">
-    <a class="bubble-card bubble-card-discord" href="https://discord.gg/kpGVRKPn5W">
-      {{ partial "icon.html" (dict "name" "discord") }}
-      <h3>Discord</h3>
-      <p>Chat about my games and get help with the No Man's Sky tools.</p>
-      <span>Join the Discord</span>
-    </a>
-    <a class="bubble-card" href="https://www.patreon.com/cw/DjMonkeyUK">
-      {{ partial "icon.html" (dict "name" "patreon") }}
-      <h3>Patreon</h3>
-      <p>Support development of my games and modding tools.</p>
-      <span>Become a patron</span>
-    </a>
-  </div>
-</section>
-
 <section class="studio-zone" id="studios">
   <section class="section" id="credits">
-    <p class="zone-label">For studios</p>
-    <header class="section-head"><h2>Films I've worked on</h2></header>
-    <ul class="credit-grid">
-      {{- range hugo.Data.films }}
-      <li class="credit"><div class="poster-card">{{ partial "img.html" (dict "src" (printf "images/posters/films/%s" .poster) "width" 200 "class" "poster" "alt" "") }}<h3>{{ .title }}</h3></div><p>{{ .role }}, {{ .company }} · {{ .year }}</p></li>
+    <header class="section-head"><h2>My works</h2></header>
+    <div class="credit-filter" role="group" aria-label="Filter works" data-credit-filter hidden>
+      <button type="button" aria-pressed="true" data-filter="all">All</button>
+      <button type="button" aria-pressed="false" data-filter="personal">Personal</button>
+      <button type="button" aria-pressed="false" data-filter="professional">Professional</button>
+    </div>
+    <ul class="credit-grid" id="credit-grid">
+      {{- range hugo.Data.credits }}
+      {{- $class := cond (isset . "poster") "poster-card" "poster-card poster-card-plain" }}
+      <li class="credit" data-type="{{ .type }}">
+        {{- if .project }}<a class="{{ $class }} poster-card-jump" href="#work" data-show-project="{{ .project }}">{{ partial "credit-card-inner" . }}<span class="credit-badge" aria-hidden="true">See project ↓</span></a>
+        {{- else if .url }}<a class="{{ $class }}" href="{{ .url }}">{{ partial "credit-card-inner" . }}</a>
+        {{- else }}<div class="{{ $class }}">{{ partial "credit-card-inner" . }}</div>{{ end -}}
+        <p>{{ .role }}, {{ .company }} · {{ .year }}</p></li>
       {{- end }}
     </ul>
+    <div class="actions credit-more" data-credit-more hidden>
+      <button type="button" class="button button-ghost" aria-controls="credit-grid">View more</button>
+    </div>
   </section>
 
   <section class="section" id="about">
@@ -87,4 +79,29 @@
     <p class="contact-note">Questions about a game or tool? <a href="https://discord.gg/kpGVRKPn5W">Ask on Discord</a>.</p>
   </section>
 </section>
+
+{{ partial "showcase.html" . }}
+
+<section class="section" id="community">
+  <header class="section-head"><h2>Come say hi</h2></header>
+  <div class="community-grid">
+    <a class="bubble-card bubble-card-discord" href="https://discord.gg/kpGVRKPn5W">
+      {{ partial "icon.html" (dict "name" "discord") }}
+      <h3>Discord</h3>
+      <p>Chat about my games and get help with the No Man's Sky tools.</p>
+      <span>Join the Discord</span>
+    </a>
+    <a class="bubble-card" href="https://www.patreon.com/cw/DjMonkeyUK">
+      {{ partial "icon.html" (dict "name" "patreon") }}
+      <h3>Patreon</h3>
+      <p>Support development of my games and modding tools.</p>
+      <span>Become a patron</span>
+    </a>
+  </div>
+</section>
 {{ end }}
+
+{{- define "_partials/credit-card-inner" }}
+  {{- with .poster }}{{ partial "img.html" (dict "src" . "width" 200 "class" "poster" "alt" "") }}{{ end -}}
+  <h3>{{ .title }}</h3>
+{{- end }}

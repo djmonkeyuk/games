@@ -1,4 +1,4 @@
-/* "Things I've made" showcase: choose a project from the list, and play its trailer, muted and blurred,
+/* "Personal projects" showcase: choose a project from the list, and play its trailer, muted and blurred,
    behind the details. The video only loads once the section is on screen, and never on small screens,
    with reduced motion, or when the browser asks to save data. */
 (() => {
@@ -55,6 +55,12 @@
       select((index + step + tabs.length) % tabs.length, true);
     });
   });
+
+  // "My works" cards for my own games jump down here; open that project's tab on the way.
+  document.querySelectorAll("[data-show-project]").forEach((link) => link.addEventListener("click", () => {
+    const index = tabs.findIndex((tab) => tab.dataset.key === link.dataset.showProject);
+    if (index >= 0) select(index);
+  }));
 
   // Load the video when the section scrolls into view, and drop it when it leaves, to save effort.
   new IntersectionObserver(([entry]) => {

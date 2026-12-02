@@ -1,0 +1,24 @@
+# "My works" on the home page, newest first. type is "personal" or "professional" and drives the filter buttons.
+# poster is a path inside assets/; leave it out to show a plain title card instead.
+# project: a key from projects.yaml; the card then jumps down to that project in "Personal projects".
+# url: optional link for any other card.
+- { type: personal, title: "Neon Pulse", role: Creator, company: DjMonkey, year: "In development", poster: images/posters/neon-pulse.png, project: neon }
+- { type: personal, title: "Tales from The Dancing Moon", role: Creator, company: DjMonkey, year: "2025", poster: images/posters/tales-from-the-dancing-moon.png, project: tales }
+- { type: personal, title: "No Man's Sky Base Building App", role: Creator, company: DjMonkey, year: "2022", poster: images/posters/no-mans-sky-base-builder-app.png, project: app }
+- { type: personal, title: "No Man's Sky Base Builder for Blender", role: Creator, company: DjMonkey, year: "2019", poster: images/posters/no-mans-sky-base-builder-blender.png, project: blender }
+# TODO: confirm the role.
+- { type: professional, title: "Meta Horizon Worlds", role: Technical Artist, company: Meta, year: "2022–2026", poster: images/posters/films/horizon.png }
+- { type: professional, title: "Mr. Spam Gets a New Hat", role: Tool Developer, company: DNEG, year: "2022 · Short", poster: images/posters/films/mr-spam-gets-a-new-hat.jpg }
+- { type: professional, title: "Ron's Gone Wrong", role: Tool Developer, company: DNEG, year: "2021", poster: images/posters/films/rons-gone-wrong.jpg }
+- { type: professional, title: "Venom", role: Tool Developer, company: DNEG, year: "2018", poster: images/posters/films/venom.jpg }
+- { type: professional, title: "Pacific Rim: Uprising", role: Tool Developer, company: DNEG, year: "2018", poster: images/posters/films/pacific-rim-uprising.jpg }
+- { type: professional, title: "Blade Runner 2049", role: Tool Developer, company: DNEG, year: "2017", poster: images/posters/films/blade-runner-2049.jpg }
+- { type: professional, title: "Dunkirk", role: Tool Developer, company: DNEG, year: "2017", poster: images/posters/films/dunkirk.jpg }
+- { type: professional, title: "Monster Trucks", role: Creature & Rigging TD, company: MPC, year: "2016", poster: images/posters/films/monster-trucks.jpg }
+- { type: professional, title: "A Cure for Wellness", role: Creature & Rigging TD, company: DNEG, year: "2016", poster: images/posters/films/a-cure-for-wellness.jpg }
+- { type: professional, title: "Miss Peregrine's Home for Peculiar Children", role: Creature & Rigging TD, company: DNEG, year: "2016", poster: images/posters/films/miss-peregrines-home-for-peculiar-children.jpg }
+- { type: professional, title: "Captain America: Civil War", role: Creature & Rigging TD, company: DNEG, year: "2016", poster: images/posters/films/captain-america-civil-war.jpg }
+- { type: professional, title: "Batman v Superman: Dawn of Justice", role: Creature & Rigging TD, company: DNEG, year: "2016", poster: images/posters/films/batman-v-superman.jpg }
+- { type: professional, title: "Cinderella", role: Creature & Rigging TD, company: MPC, year: "2015", poster: images/posters/films/cinderella.jpg }
+- { type: professional, title: "Maleficent", role: Creature & Rigging TD, company: MPC, year: "2014", poster: images/posters/films/maleficent.jpg }
+- { type: professional, title: "X-Men: Days of Future Past", role: Creature & Rigging TD, company: MPC, year: "2014", poster: images/posters/films/x-men-days-of-future-past.jpg }
