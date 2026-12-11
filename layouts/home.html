@@ -40,13 +40,11 @@
       <button type="button" class="button button-ghost" aria-controls="credit-grid">View more</button>
     </div>
   </section>
+</section>
 
-  <section class="section" id="about">
-    <header class="section-head"><h2>A bit about me</h2></header>
-    <div class="about-copy">{{ range $d.about }}<p>{{ . | markdownify }}</p>{{ end }}</div>
-  </section>
+{{ partial "showcase.html" . }}
 
-  <section class="contact" id="contact">
+<section class="contact" id="contact">
     <header class="section-head"><h2>Hire me</h2></header>
     <p class="hire-intro">{{ $d.hire.intro }}</p>
     <div class="actions">
@@ -77,10 +75,7 @@
       </ul>
     </div>
     <p class="contact-note">Questions about a game or tool? <a href="https://discord.gg/kpGVRKPn5W">Ask on Discord</a>.</p>
-  </section>
 </section>
-
-{{ partial "showcase.html" . }}
 
 <section class="section" id="community">
   <header class="section-head"><h2>Come say hi</h2></header>

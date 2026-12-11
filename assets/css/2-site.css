@@ -435,3 +435,6 @@
 @media (max-width: 680px) { .to-top { width: 42px; height: 42px; } }
 @media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }
 .credit-filter[hidden], .credit-more[hidden] { display: none; }
+
+/* Personal projects now sit between My works and Hire me; the banner's own borders separate them. */
+.showcase + .contact { margin-top: 0; border-top: 0; }
